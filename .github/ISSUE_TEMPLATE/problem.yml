@@ -1,0 +1,49 @@
+name: Report a problem / Signaler un problème
+description: Something does not work as you expected. Write in English or in French. / Écrivez en anglais ou en français.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public: do not attach your script.** Copy only the few lines that show the problem, and change the words.
+
+        **Cette page est publique : ne joignez pas votre scénario.** Copiez seulement les quelques lignes qui montrent le problème, en changeant les mots.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Que s'est-il passé ?
+      description: What did you do, and what did you see? / Qu'avez-vous fait, et qu'avez-vous vu ?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Qu'attendiez-vous ?
+  - type: textarea
+    id: lines
+    attributes:
+      label: A few lines that show the problem / Quelques lignes qui montrent le problème
+      description: With other words than yours. / Avec d'autres mots que les vôtres.
+      render: text
+  - type: input
+    id: extension
+    attributes:
+      label: Version of the extension / Version de l'extension
+    validations:
+      required: true
+  - type: input
+    id: vscode
+    attributes:
+      label: Version of VS Code / Version de VS Code
+  - type: input
+    id: system
+    attributes:
+      label: System / Système
+      placeholder: macOS, Windows, Linux
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send / Avant d'envoyer
+      options:
+        - label: I have not attached my script. / Je n'ai pas joint mon scénario.
+          required: true

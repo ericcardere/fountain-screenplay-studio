@@ -1,0 +1,405 @@
+/* Statistics page. Ink and surfaces come from the VS Code theme; chart colours are
+   validated sets (see docs/stats.md), one for light themes and one for dark ones. */
+
+body {
+  --level-1: #86b6ef;
+  --level-2: #3987e5;
+  --level-3: #1c5cab;
+  --level-4: #0d366b;
+  --bar: #2a78d6;
+  --muted-bar: #b5b4ad;
+  --cat-int: #2a78d6;
+  --cat-ext: #eb6834;
+  --cat-intExt: #1baf7a;
+  --cat-other: #eda100;
+  --grid: rgba(128, 128, 128, 0.22);
+  --hairline: var(--vscode-widget-border, rgba(128, 128, 128, 0.25));
+  --surface: var(--vscode-editor-background);
+  margin: 0;
+  padding: 16px 24px 32px;
+  background: var(--surface);
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: 13px;
+}
+
+body.vscode-dark,
+body.vscode-high-contrast {
+  --level-1: #184f95;
+  --level-2: #2a78d6;
+  --level-3: #6da7ec;
+  --level-4: #b7d3f6;
+  --bar: #3987e5;
+  --muted-bar: #5a5955;
+  --cat-int: #3987e5;
+  --cat-ext: #d95926;
+  --cat-intExt: #199e70;
+  --cat-other: #c98500;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.subtitle,
+.method,
+.note,
+.muted,
+.tile-label,
+.tile-extra,
+.control-label,
+.axis-label,
+.tick {
+  color: var(--vscode-descriptionForeground);
+}
+.subtitle {
+  margin: 2px 0 16px;
+}
+.method,
+.note {
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+a {
+  color: var(--vscode-textLink-foreground);
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Headline numbers */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.tile {
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.tile-label {
+  font-size: 12px;
+}
+.tile-value {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.tile-extra {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.card {
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 16px;
+  margin: 16px 0 0;
+  min-width: 0;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.two > .card {
+  margin-top: 16px;
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+/* Controls (one row, above the map) */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12px;
+}
+.seg-group {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.seg-btn {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.seg-btn + .seg-btn {
+  border-left: 1px solid var(--hairline);
+}
+.seg-btn[aria-pressed='true'] {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+.seg-btn:focus-visible,
+#map:focus-visible,
+th button:focus-visible,
+.link:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 12px;
+  font-size: 12px;
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Presence map */
+#map {
+  border-radius: 4px;
+}
+.map-grid {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  column-gap: 8px;
+}
+.map-label {
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.axis-label {
+  align-self: center;
+  text-align: right;
+}
+svg {
+  display: block;
+  overflow: visible;
+}
+.map-plot,
+.map-length {
+  cursor: pointer;
+}
+.stripe {
+  fill: var(--vscode-foreground);
+  opacity: 0.035;
+}
+.grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+.base {
+  stroke: var(--grid);
+}
+.cell.l1 {
+  fill: var(--level-1);
+}
+.cell.l2 {
+  fill: var(--level-2);
+}
+.cell.l3 {
+  fill: var(--level-3);
+}
+.cell.l4 {
+  fill: var(--level-4);
+}
+.len {
+  fill: var(--bar);
+}
+.hover-col {
+  fill: var(--vscode-foreground);
+  opacity: 0.08;
+  pointer-events: none;
+}
+.hover-cell {
+  fill: none;
+  stroke: var(--vscode-foreground);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.tick {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--vscode-descriptionForeground);
+}
+
+#tooltip {
+  position: absolute;
+  z-index: 10;
+  max-width: 340px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+  background: var(--vscode-editorHoverWidget-background);
+  color: var(--vscode-editorHoverWidget-foreground, var(--vscode-foreground));
+  border: 1px solid var(--vscode-editorHoverWidget-border, var(--hairline));
+}
+.tt-head {
+  font-weight: 600;
+}
+.tt-where {
+  color: var(--vscode-descriptionForeground);
+  margin-top: 2px;
+}
+.tt-who {
+  margin-top: 4px;
+}
+.tt-who span {
+  color: var(--vscode-descriptionForeground);
+}
+
+/* Tables */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+}
+.data th,
+.data td {
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+.data th {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+  white-space: nowrap;
+}
+.data th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.data th[aria-sort] button {
+  color: var(--vscode-foreground);
+}
+.data th[aria-sort='descending'] button::after {
+  content: ' \2193';
+}
+.data th[aria-sort='ascending'] button::after {
+  content: ' \2191';
+}
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+td.with-bar {
+  min-width: 120px;
+}
+td.with-bar span {
+  display: inline-block;
+  min-width: 3em;
+}
+td.with-bar svg {
+  display: inline-block;
+  width: calc(100% - 3.5em);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+td.with-bar.wide svg {
+  width: 100%;
+  margin: 0;
+}
+.bar rect {
+  fill: var(--bar);
+}
+.muted-bar rect {
+  fill: var(--muted-bar);
+}
+td.indent {
+  padding-left: 24px;
+}
+.places.collapsed tr.extra {
+  display: none;
+}
+.link {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 6px 0 0;
+  color: var(--vscode-textLink-foreground);
+  cursor: pointer;
+}
+details {
+  margin-top: 8px;
+}
+summary {
+  cursor: pointer;
+  color: var(--vscode-textLink-foreground);
+}
+details table {
+  margin-top: 8px;
+}
+
+/* Interior / exterior */
+.segmented .seg {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.seg.s-int {
+  fill: var(--cat-int);
+}
+.seg.s-ext {
+  fill: var(--cat-ext);
+}
+.seg.s-intExt {
+  fill: var(--cat-intExt);
+}
+.seg.s-other {
+  fill: var(--cat-other);
+}
+.figures {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.figures li {
+  display: grid;
+  grid-template-columns: 16px 1fr auto 4em;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+}
+.swatch {
+  display: inline-block;
+}
+
+.empty {
+  color: var(--vscode-descriptionForeground);
+}

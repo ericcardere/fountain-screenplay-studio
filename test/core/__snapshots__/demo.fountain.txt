@@ -1,0 +1,74 @@
+title: Title = <u><b>THE LAST TRAIN</b></u> | <u>to Lyon</u>
+title: Credit = Written by
+title: Author = Eric Cardere
+title: Source = An original story
+title: Draft date = November 7, 2026
+title: Contact = Eric Cardere | contact@example.com
+title: Notes = Demonstration file for Fountain Screenplay Studio. It uses every part of the Fountain syntax.
+section(1): ACT ONE
+synopsis: Élodie misses her train, and finds something she was not looking for.
+section(2): The station
+sceneHeading: EXT. GARE DE LYON - NIGHT #1#
+synopsis: Establish the station, the rain, the clock.
+action: Rain hammers the glass roof. The great clock reads <i>11:52</i>.
+action: ÉLODIE (30s, soaked, furious) runs across the concourse, a suitcase bouncing behind her.
+character: ÉLODIE
+  dialogue: Wait! Wait, please!
+action: The doors of the last train slide shut. It pulls away.
+character: ÉLODIE (CONT'D)
+  parenthetical: (to herself)
+  dialogue: Of course. <b>Of course.</b>
+sceneHeading: INT. STATION CAFÉ - CONTINUOUS #2#
+action: A tiny café. One customer: MARC (60s), reading a newspaper that is three days old.
+action: The menu board, written in chalk:
+action:     Café ........ 2,50 €⏎    Croissant ... 1,80 €⏎	Soupe ....... 4,00 €
+character: MARC (O.S.)
+  dialogue: You can sit. Trains are not coming back for you.
+action: Élodie sits, dripping, across from him.
+character: ÉLODIE
+  dialogue: I wasn't asking.
+character: MARC
+  dialogue: Nobody ever asks.⏎⏎That is the problem.
+noteBlock: [[Should Marc be kinder here? Try a second version.]]
+action: !SHE LAUGHS.⏎She did not expect to.
+character: MARC
+  parenthetical: (sliding a cup over)
+  dialogue: Coffee. On the house.
+dualDialogue:
+  character: ÉLODIE
+    dialogue: I don't drink coffee.
+  character: MARC ^
+    dialogue: You do tonight.
+action: The RADIO on the counter crackles to life.
+character: RADIO (V.O.)
+  lyrics: La lune a perdu son billet
+  lyrics: Et s'endort au bout du quai
+character: @McKENZIE (on the phone)
+  dialogue: Marc? Are you still at the station?
+transition: CUT TO:
+section(2): The night
+sceneHeading: I/E MARC'S OLD CAR - MOVING - NIGHT #2A#
+action: Marc drives. Élodie watches the lights go by. [[The car should feel older than both of them.]]
+character: ÉLODIE
+  dialogue: Where are we going?
+character: MARC
+  dialogue: Where the train was going.
+sceneHeading: int. car - later
+action: Lowercase scene headings work too, though uppercase is easier to read.
+sceneHeading: .FLASHBACK - LYON, 1985
+action: A YOUNG MARC waits on the same platform, with the same newspaper.
+centered: Twenty years earlier
+action: Escaped characters stay as they are: 5 * 3 = 15, and _not underlined_.
+action: <b><i>Bold and italic</i></b>, <u><b>bold and underlined</b></u>, and <i><u>italic and underlined</u></i>.
+transition: SMASH CUT TO:
+sceneHeading: EST. LYON SKYLINE - DAWN
+action: The city wakes up.
+pageBreak
+section(1): ACT TWO
+sceneHeading: INT./EXT. PLATFORM 9 - MORNING
+character: ROBOT 7
+  dialogue: Departure in two minutes.
+character: ÉLODIE (OFF)
+  dialogue: I'll take the next one.
+transition: >FADE OUT.
+centered: THE END

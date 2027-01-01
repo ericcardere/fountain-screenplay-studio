@@ -1,0 +1,313 @@
+/* Screenplay preview. One row = 1em (12 pt at real size), one column = 0.6em (1/10 inch). */
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('fonts/CourierPrime-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('fonts/CourierPrime-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('fonts/CourierPrime-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('fonts/CourierPrime-BoldItalic.ttf') format('truetype');
+  font-weight: bold;
+  font-style: italic;
+}
+/* Musical notes, which Courier Prime lacks: the notes the PDF draws, one column wide. One face
+   for upright and italic text and for every weight, so that a note is neither slanted nor
+   thickened. The file is made by "npm run notes-font" (src/core/export/notesFont.ts). */
+@font-face {
+  font-family: 'Fountain Notes';
+  src: url('fonts/FountainNotes.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Fountain Notes';
+  src: url('fonts/FountainNotes.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+:root {
+  --desk: #d6d6d6;
+  --paper: #ffffff;
+  --ink: #111111;
+  --ann: #6a4fa3;
+  --ann-bg: rgba(106, 79, 163, 0.08);
+  --active: rgba(255, 200, 0, 0.3);
+  --shadow: rgba(0, 0, 0, 0.25);
+  --pw: 51;
+  --ph: 66;
+  --top: 6;
+  --num: 3;
+  --foot: 3;
+  --bottom: 6;
+}
+
+body.theme-dark {
+  --desk: #111111;
+  --paper: #1e1e1e;
+  --ink: #d8d8d8;
+  --ann: #b9a6e8;
+  --ann-bg: rgba(185, 166, 232, 0.1);
+  --active: rgba(255, 200, 0, 0.18);
+  --shadow: rgba(0, 0, 0, 0.7);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--desk);
+}
+
+/* The bar at the top: the versions of a bilingual script, the exports. In the colours of VS Code,
+   whatever the theme of the pages, and out of the way of the pages when it wraps. */
+[hidden] {
+  display: none !important;
+}
+
+#bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 5px 12px;
+  background: var(--vscode-editor-background, #ffffff);
+  border-bottom: 1px solid var(--vscode-editorGroup-border, rgba(128, 128, 128, 0.35));
+  color: var(--vscode-foreground, #333333);
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: 12px;
+}
+
+#versions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+#versions span {
+  margin-right: 6px;
+  color: var(--vscode-descriptionForeground, inherit);
+}
+
+#export {
+  position: relative;
+  margin-left: auto;
+}
+
+#bar button {
+  padding: 3px 9px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#bar button:hover {
+  background: var(--vscode-toolbar-hoverBackground, rgba(128, 128, 128, 0.2));
+  outline: 1px dashed var(--vscode-contrastActiveBorder, transparent);
+}
+
+#bar button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder, #0078d4);
+}
+
+#versions button[aria-pressed='true'] {
+  border-color: var(--vscode-inputOption-activeBorder, #0078d4);
+  background: var(--vscode-inputOption-activeBackground, rgba(0, 120, 212, 0.25));
+  color: var(--vscode-inputOption-activeForeground, inherit);
+  cursor: default;
+}
+
+#export-button::after {
+  content: '';
+  display: inline-block;
+  margin-left: 6px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  border-bottom: 0;
+  vertical-align: 2px;
+}
+
+#export-menu {
+  position: absolute;
+  top: calc(100% + 3px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 4px;
+  border: 1px solid var(--vscode-menu-border, rgba(128, 128, 128, 0.35));
+  border-radius: 5px;
+  background: var(--vscode-menu-background, #ffffff);
+  color: var(--vscode-menu-foreground, inherit);
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.3));
+}
+
+#export-menu button {
+  text-align: left;
+}
+
+#export-menu button:hover,
+#export-menu button:focus {
+  background: var(--vscode-menu-selectionBackground, #0078d4);
+  color: var(--vscode-menu-selectionForeground, #ffffff);
+}
+
+#pages {
+  font-family: 'Courier Prime', 'Fountain Notes', 'Courier New', Courier, monospace;
+  /* Courier Prime Italic joins "fi" and "fl" into one character, one column short. */
+  font-variant-ligatures: none;
+  color: var(--ink);
+  padding: 12px 0;
+}
+
+#pages.message {
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  color: var(--vscode-foreground, #444);
+  font-size: 14px;
+  padding: 2em;
+  text-align: center;
+}
+
+.page {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(var(--pw) * 1em);
+  min-height: calc(var(--ph) * 1em);
+  padding-top: calc(var(--top) * 1em);
+  padding-bottom: calc(var(--bottom) * 1em);
+  margin: 0 auto 1em;
+  background: var(--paper);
+  box-shadow: 0 0.1em 0.5em var(--shadow);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.row {
+  position: relative;
+  height: 1em;
+  line-height: 1em;
+  white-space: pre;
+}
+
+.it {
+  position: absolute;
+  top: 0;
+  cursor: text;
+  border-radius: 0.1em;
+}
+
+/* A line in a font the writer chose: centred on its column, in the middle of its rows. */
+.it.fnt {
+  display: flex;
+  align-items: center;
+  transform: translateX(-50%);
+}
+.fx {
+  line-height: 1.15;
+}
+
+/* The page number, the header and the footer, in the margins. */
+.around {
+  position: absolute;
+  top: calc(var(--num) * 1em);
+  line-height: 1em;
+  white-space: pre;
+}
+.around.footer {
+  top: auto;
+  bottom: calc(var(--foot) * 1em);
+}
+
+/* The watermark: under everything on the page, and centred on the paper even when the page is
+   longer. As pale as in the PDF. */
+.wm {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(var(--ph) * 1em);
+  color: var(--ink);
+  font-weight: bold;
+  line-height: 1;
+  white-space: pre;
+  opacity: 0.1;
+  pointer-events: none;
+  user-select: none;
+}
+.wm > span {
+  flex: none;
+}
+
+.b { font-weight: bold; }
+.i { font-style: italic; }
+.u { text-decoration: underline; }
+
+.it.active {
+  background: var(--active);
+}
+
+/* Inline note marker: takes no room on the line. */
+.nm {
+  position: relative;
+  display: inline-block;
+  width: 0;
+}
+.nm::before {
+  content: '\270E';
+  position: absolute;
+  left: -0.2em;
+  top: -0.6em;
+  font-size: 0.6em;
+  color: var(--ann);
+  cursor: help;
+}
+
+/* Sections, synopses and notes: not printed, shown between rows. */
+.ann {
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: 0.7em;
+  line-height: 1.35;
+  color: var(--ann);
+  background: var(--ann-bg);
+  border-left: 0.3em solid var(--ann);
+  margin: 0.3em calc((var(--pw) - 45) * 1em / 0.7) 0.3em calc(15 * 0.6em / 0.7);
+  padding: 0.15em 0.6em;
+  white-space: pre-wrap;
+  cursor: text;
+}
+.ann-section { font-weight: bold; }
+.ann-synopsis { font-style: italic; }
+.ann.active { outline: 1px solid var(--ann); }
+
+body.hide-notes .ann-note,
+body.hide-notes .nm { display: none; }
+body.hide-synopses .ann-synopsis { display: none; }
+body.hide-sections .ann-section { display: none; }
+body.hide-scene-numbers .k-sceneNumber { display: none; }

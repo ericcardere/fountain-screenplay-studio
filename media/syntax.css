@@ -1,0 +1,89 @@
+/* The Syntax Reminder. Every colour comes from the VS Code theme. */
+
+body {
+  padding: 0 12px 12px;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  line-height: 1.4;
+}
+
+summary {
+  padding: 4px 0;
+  cursor: pointer;
+}
+summary:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+dl {
+  margin: 0 0 10px 14px;
+}
+dt {
+  margin-top: 8px;
+  color: var(--vscode-descriptionForeground);
+}
+dd {
+  margin: 3px 0 0;
+}
+
+pre {
+  margin: 0;
+  padding: 5px 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--vscode-editor-foreground);
+  background: var(--vscode-textCodeBlock-background);
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+
+p {
+  margin: 0 0 10px 14px;
+}
+summary + p {
+  margin: 2px 0 0 14px;
+  font-style: italic;
+}
+a {
+  color: var(--vscode-textLink-foreground);
+}
+
+.c-sceneHeading,
+.c-transition {
+  color: var(--vscode-charts-purple);
+}
+.c-sceneHeading {
+  font-weight: 600;
+}
+.c-character {
+  color: var(--vscode-charts-green);
+}
+.c-parenthetical,
+.c-characterExtension {
+  color: var(--vscode-charts-orange);
+}
+.c-titleKey,
+.c-section,
+.c-lyrics {
+  color: var(--vscode-charts-blue);
+}
+.c-translationMark {
+  color: var(--vscode-charts-orange);
+  font-style: italic;
+}
+.c-note,
+.c-hidden,
+.c-synopsis,
+.c-sceneNumber {
+  color: var(--vscode-descriptionForeground);
+}
+.s-bold {
+  font-weight: 700;
+}
+.s-italic {
+  font-style: italic;
+}
+.s-underline {
+  text-decoration: underline;
+}

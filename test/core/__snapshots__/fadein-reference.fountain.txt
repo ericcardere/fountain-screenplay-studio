@@ -1,0 +1,74 @@
+title: Title = <u><b>REFERENCE SCRIPT</b></u> | for FDX export
+title: Credit = Written by
+title: Author = Jane Doe
+title: Source = Based on nothing at all
+title: Draft date = 2026-11-07
+title: Contact = Jane Doe | 1 rue de l'Exemple | 75000 Paris
+title: Copyright = (c) 2026 Jane Doe
+section(1): SECTION LEVEL 1
+section(2): SECTION LEVEL 2
+section(3): SECTION LEVEL 3
+synopsis: Synopsis of the first scene.
+sceneHeading: INT. HOUSE - DAY #1#
+action: Plain action. One paragraph on a single line.
+action: Action on several lines.⏎Second line of the same paragraph.⏎Third line.
+action:     Indented with four spaces.⏎	Indented with a tab.
+action: !FORCED ACTION IN UPPERCASE THAT WOULD OTHERWISE BE A CHARACTER.⏎This line follows it.
+character: BOB
+  dialogue: Simple dialogue.
+character: BOB (V.O.)
+  dialogue: Dialogue with an extension.
+character: BOB (O.S.)
+  dialogue: Off-screen.
+character: BOB (CONT'D)
+  dialogue: Continued.
+character: ÉLODIE (OFF)
+  dialogue: Accented name with a French extension.
+character: HANS (on the radio)
+  dialogue: Lowercase extension.
+character: @McCLANE
+  dialogue: Forced character with lowercase letters.
+character: R2D2
+  dialogue: Name with digits.
+character: BOB
+  parenthetical: (quietly)
+  dialogue: Parenthetical first.⏎Second line of the same dialogue.
+  parenthetical: (beat)
+  dialogue: Parenthetical in the middle.
+character: BOB
+  dialogue: First part of a speech.⏎⏎Second part after a kept blank line (a line of two spaces above).
+dualDialogue:
+  character: ALICE
+    dialogue: Left side of a dual dialogue.
+  character: BOB ^
+    parenthetical: (at the same time)
+    dialogue: Right side of a dual dialogue.
+transition: CUT TO:
+sceneHeading: EXT. STREET - NIGHT #1A#
+synopsis: Synopsis of the second scene.
+action: <i>Italic.</i> <b>Bold.</b> <b><i>Bold italic.</i></b> <u>Underline.</u>
+action: <u><b>Bold underline.</b></u> <i><u>Italic underline.</u></i> <b>Bold with <i>italic</i> inside.</b>
+action: Escaped markers: *not italic*, _not underlined_, 5 * 3.
+action: XML characters: Tom & Jerry, 3 < 5 > 2, "double quotes", 'single quotes'.
+action: French text: « Où êtes-vous ? » — Ça va, l'été dernier… Œuvre, cœur, naïve, Noël.
+action: Curly quotes and dashes: ‘single’, “double”, en – dash, em — dash.
+action: Action with an inline note.[[This is an inline note.]] The sentence continues.
+noteBlock: [[This is a note on its own line.]]
+action: Action with a note on two lines.[[First line of the note.
+Second line of the note.]]
+action: Action with an inline boneyard  that should disappear.
+lyrics: These are lyrics,⏎on two lines.
+character: BOB
+  lyrics: Lyrics inside dialogue.
+centered: CENTERED TEXT
+transition: SMASH CUT TO:
+sceneHeading: INT./EXT. CAR - MOVING - DAY #2#
+sceneHeading: I/E PLATFORM - MORNING #3#
+sceneHeading: EST. CITY SKYLINE - DAWN
+sceneHeading: .FORCED SCENE HEADING WITHOUT PREFIX #4#
+sceneHeading: int. lowercase heading - night
+action: Action before a page break.
+pageBreak
+action: Action after the page break.
+transition: >FADE OUT.
+centered: THE END

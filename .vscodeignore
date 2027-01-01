@@ -1,0 +1,17 @@
+**
+!dist/extension.js
+!dist/webview.js
+!dist/stats.js
+!dist/titlePage.js
+!syntaxes/**
+!language-configuration.json
+!package.nls*.json
+!media/**
+!examples/demo.fountain
+!examples/bilingual.fountain
+!l10n/**
+!docs/guide.md
+!docs/images/**
+!README.md
+!CHANGELOG.md
+!LICENSE

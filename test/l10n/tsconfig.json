@@ -1,0 +1,11 @@
+{
+  "extends": "../integration/tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out/l10n",
+    "rootDir": ".",
+    "esModuleInterop": true
+  },
+  "include": [
+    "./**/*.ts"
+  ]
+}

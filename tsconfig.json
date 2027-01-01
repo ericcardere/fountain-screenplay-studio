@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": ["node", "vscode"]
+  },
+  "include": ["src/**/*.ts", "test/core/**/*.ts", "test/bench/**/*.ts", "scripts/**/*.ts", "vitest.config.mts"],
+  "exclude": ["src/webview/main.ts", "src/webview/stats/main.ts", "src/webview/titlePage/main.ts", "src/webview/pages.ts"]
+}

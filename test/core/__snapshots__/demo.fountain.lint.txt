@@ -1,0 +1,8 @@
+42:1 warning leading-whitespace: Indent at the start of the line: in action, Fountain keeps it when printing. Make sure it is intended.
+43:1 warning leading-whitespace: Indent at the start of the line: in action, Fountain keeps it when printing. Make sure it is intended.
+44:1 warning leading-whitespace: Indent at the start of the line: in action, Fountain keeps it when printing. Make sure it is intended.
+102:1 info scene-heading-case: Most scene headings are in capitals. (It is printed in capitals anyway.)
+102:1 info scene-number-partial: This scene has no number, while others do.
+106:1 info scene-number-partial: This scene has no number, while others do.
+118:1 info scene-number-partial: This scene has no number, while others do.
+126:1 info scene-number-partial: This scene has no number, while others do.

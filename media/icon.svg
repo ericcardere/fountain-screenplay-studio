@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3554d8"/>
+      <stop offset="1" stop-color="#2640b8"/>
+    </linearGradient>
+    <clipPath id="bar"><rect x="36" y="49" width="56" height="11"/></clipPath>
+    <clipPath id="stick"><rect x="36" y="35.5" width="56" height="11" rx="1.5"/></clipPath>
+    <mask id="cut">
+      <rect width="128" height="128" fill="#fff"/>
+      <circle cx="64" cy="78" r="5.5" fill="#000"/>
+      <path d="M64 83 V103" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <path d="M36 49 H92 V63 C92 79 79 92 64 110 C49 92 36 79 36 63 Z" fill="#f6f7fb" mask="url(#cut)"/>
+  <path clip-path="url(#bar)" fill="#151b2e" d="M27 60 h7 l11 -11 h-7 Z M41 60 h7 l11 -11 h-7 Z M55 60 h7 l11 -11 h-7 Z M69 60 h7 l11 -11 h-7 Z M83 60 h7 l11 -11 h-7 Z"/>
+  <g transform="rotate(-15 36 47)">
+    <rect x="36" y="35.5" width="56" height="11" rx="1.5" fill="#f6f7fb"/>
+    <path clip-path="url(#stick)" fill="#151b2e" d="M27 46.5 h7 l11 -11 h-7 Z M41 46.5 h7 l11 -11 h-7 Z M55 46.5 h7 l11 -11 h-7 Z M69 46.5 h7 l11 -11 h-7 Z M83 46.5 h7 l11 -11 h-7 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,181 @@
+──── page 1 (title) ────
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     REFERENCE SCRIPT
+                                      for FDX export
+
+                                        Written by
+
+                                         Jane Doe
+
+                                  Based on nothing at all
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+               2026-11-07
+               Jane Doe
+               1 rue de l'Exemple
+               75000 Paris                                (c) 2026 Jane Doe
+──── page 2 ────
+» # SECTION LEVEL 1
+» ## SECTION LEVEL 2
+» ### SECTION LEVEL 3
+» = Synopsis of the first scene.
+            1  INT. HOUSE - DAY                                              1
+
+               Plain action. One paragraph on a single line.
+
+               Action on several lines.
+               Second line of the same paragraph.
+               Third line.
+
+                   Indented with four spaces.
+                   Indented with a tab.
+
+               FORCED ACTION IN UPPERCASE THAT WOULD OTHERWISE BE A
+               CHARACTER.
+               This line follows it.
+
+                                        BOB
+                            Simple dialogue.
+
+                                        BOB (V.O.)
+                            Dialogue with an extension.
+
+                                        BOB (O.S.)
+                            Off-screen.
+
+                                        BOB (CONT'D)
+                            Continued.
+
+                                        ÉLODIE (OFF)
+                            Accented name with a French
+                            extension.
+
+                                        HANS (on the radio)
+                            Lowercase extension.
+
+                                        McCLANE
+                            Forced character with lowercase
+                            letters.
+
+                                        R2D2
+                            Name with digits.
+
+                                        BOB
+                                  (quietly)
+                            Parenthetical first.
+                            Second line of the same dialogue.
+                                  (beat)
+                            Parenthetical in the middle.
+
+                                        BOB
+                            First part of a speech.
+
+                            Second part after a kept blank line
+                            (a line of two spaces above).
+──── page 3 [2.] ────
+                       ALICE                          BOB
+               Left side of a dual dialogue.     (at the same time)
+                                              Right side of a dual
+                                              dialogue.
+
+                                                               CUT TO:
+
+
+           1A  EXT. STREET - NIGHT                                           1A
+» = Synopsis of the second scene.
+
+               Italic. Bold. Bold italic. Underline.
+
+               Bold underline. Italic underline. Bold with italic inside.
+
+               Escaped markers: *not italic*, _not underlined_, 5 * 3.
+
+               XML characters: Tom & Jerry, 3 < 5 > 2, "double quotes",
+               'single quotes'.
+
+               French text: « Où êtes-vous ? » — Ça va, l'été dernier…
+               Œuvre, cœur, naïve, Noël.
+
+               Curly quotes and dashes: ‘single’, “double”, en – dash, em —
+               dash.
+
+               Action with an inline note. The sentence continues.
+» [[This is an inline note.]]
+» [[This is a note on its own line.]]
+
+               Action with a note on two lines.
+» [[First line of the note.
+Second line of the note.]]
+
+               Action with an inline boneyard  that should disappear.
+
+                            ♫ These are lyrics,
+                            ♫ on two lines.
+
+                                        BOB
+                            ♫ Lyrics inside dialogue.
+
+                                       CENTERED TEXT
+
+                                                         SMASH CUT TO:
+──── page 4 [3.] ────
+            2  INT./EXT. CAR - MOVING - DAY                                  2
+
+
+            3  I/E PLATFORM - MORNING                                        3
+
+
+               EST. CITY SKYLINE - DAWN
+
+
+            4  FORCED SCENE HEADING WITHOUT PREFIX                           4
+
+
+               INT. LOWERCASE HEADING - NIGHT
+
+               Action before a page break.
+──── page 5 [4.] ────
+               Action after the page break.
+
+                                                             FADE OUT.
+
+                                          THE END

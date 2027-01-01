@@ -1,0 +1,139 @@
+Title:
+    _\_REFERENCE SCRIPT\__
+    _for FDX export_
+Credit: Written by
+Author: Jane Doe
+Draft date: 2026-11-07
+Contact:
+    Jane Doe
+    1 rue de l'Exemple
+    75000 Paris
+Copyright: (c) 2026 Jane Doe
+
+# SECTION LEVEL 1
+
+## SECTION LEVEL 2
+
+### SECTION LEVEL 3
+
+INT. HOUSE - DAY #1#
+
+= Synopsis of the first scene.
+
+Plain action. One paragraph on a single line.
+
+Action on several lines.
+Second line of the same paragraph.
+Third line.
+
+    Indented with four spaces.
+Indented with a tab.
+
+!FORCED ACTION IN UPPERCASE THAT WOULD OTHERWISE BE A CHARACTER.
+This line follows it.
+
+BOB
+Simple dialogue.
+
+BOB (V.O.)
+Dialogue with an extension.
+
+BOB (O.S.)
+Off-screen.
+
+BOB
+Continued.
+
+ÉLODIE (OFF)
+Accented name with a French extension.
+
+HANS (ON THE RADIO)
+Lowercase extension.
+
+MCCLANE
+Forced character with lowercase letters.
+
+R2D2
+Name with digits.
+
+BOB
+(quietly)
+Parenthetical first.
+Second line of the same dialogue.
+(beat)
+Parenthetical in the middle.
+
+BOB
+First part of a speech.
+  
+Second part after a kept blank line (a line of two spaces above).
+
+ALICE
+Left side of a dual dialogue.
+
+BOB ^
+(at the same time)
+Right side of a dual dialogue.
+
+CUT TO:
+
+EXT. STREET - NIGHT #1A#
+
+= Synopsis of the second scene.
+
+*Italic.* **Bold. *Bold italic.*** _Underline._
+
+_**Bold underline.** *Italic underline.*_ **Bold with *italic* inside.**
+
+Escaped markers: \*not italic\*, \_not underlined\_, 5 \* 3.
+
+XML characters: Tom & Jerry, 3 < 5 > 2, "double quotes", 'single quotes'.
+
+French text: « Où êtes-vous ? » — Ça va, l'été dernier… Œuvre, cœur, naïve, Noël.
+
+Curly quotes and dashes: ‘single’, “double”, en – dash, em — dash.
+
+Action with an inline note. The sentence continues. [[This is an inline note.]]
+
+Action with a note on two lines. [[This is a note on its own line.
+  
+First line of the note.
+Second line of the note.]]
+
+Action with an inline boneyard /\* hidden text \*/ that should disappear.
+
+/\*
+A whole boneyard block.
+
+BOB
+This dialogue is hidden.
+\*/
+These are lyrics,
+on two lines.
+
+BOB
+Lyrics inside dialogue.
+
+> CENTERED TEXT <
+
+SMASH CUT TO:
+
+INT./EXT. CAR - MOVING - DAY #2#
+
+I/E PLATFORM - MORNING #3#
+
+EST. CITY SKYLINE - DAWN #4#
+
+.FORCED SCENE HEADING WITHOUT PREFIX #4#
+
+INT. LOWERCASE HEADING - NIGHT #5#
+
+Action before a page break.
+
+===
+
+Action after the page break.
+
+> FADE OUT.
+
+> THE END <

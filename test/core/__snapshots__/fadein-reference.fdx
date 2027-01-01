@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FinalDraft DocumentType="Script" Template="No" Version="2">
+  <Content>
+    <Paragraph Type="Scene Heading" Number="1">
+      <SceneProperties Length="1 1/8" Page="1" Title=""/>
+      <ScriptNote>
+        <Paragraph>
+          <Text># SECTION LEVEL 1</Text>
+        </Paragraph>
+      </ScriptNote>
+      <ScriptNote>
+        <Paragraph>
+          <Text>## SECTION LEVEL 2</Text>
+        </Paragraph>
+      </ScriptNote>
+      <ScriptNote>
+        <Paragraph>
+          <Text>### SECTION LEVEL 3</Text>
+        </Paragraph>
+        <Paragraph>
+          <Text>= Synopsis of the first scene.</Text>
+        </Paragraph>
+      </ScriptNote>
+      <Text>INT. HOUSE - DAY</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>Plain action. One paragraph on a single line.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>Action on several lines.
+Second line of the same paragraph.
+Third line.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>    Indented with four spaces.
+    Indented with a tab.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>FORCED ACTION IN UPPERCASE THAT WOULD OTHERWISE BE A CHARACTER.
+This line follows it.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>BOB</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Simple dialogue.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>BOB (V.O.)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Dialogue with an extension.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>BOB (O.S.)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Off-screen.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>BOB (CONT'D)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Continued.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>ÉLODIE (OFF)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Accented name with a French extension.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>HANS (on the radio)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Lowercase extension.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>McCLANE</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Forced character with lowercase letters.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>R2D2</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Name with digits.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>BOB</Text>
+    </Paragraph>
+    <Paragraph Type="Parenthetical">
+      <Text>(quietly)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Parenthetical first.
+Second line of the same dialogue.</Text>
+    </Paragraph>
+    <Paragraph Type="Parenthetical">
+      <Text>(beat)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Parenthetical in the middle.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>BOB</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>First part of a speech.
+
+Second part after a kept blank line (a line of two spaces above).</Text>
+    </Paragraph>
+    <Paragraph>
+      <DualDialogue>
+        <Paragraph Type="Character">
+          <Text>ALICE</Text>
+        </Paragraph>
+        <Paragraph Type="Dialogue">
+          <Text>Left side of a dual dialogue.</Text>
+        </Paragraph>
+        <Paragraph Type="Character">
+          <Text>BOB</Text>
+        </Paragraph>
+        <Paragraph Type="Parenthetical">
+          <Text>(at the same time)</Text>
+        </Paragraph>
+        <Paragraph Type="Dialogue">
+          <Text>Right side of a dual dialogue.</Text>
+        </Paragraph>
+      </DualDialogue>
+    </Paragraph>
+    <Paragraph Type="Transition">
+      <Text>CUT TO:</Text>
+    </Paragraph>
+    <Paragraph Type="Scene Heading" Number="1A">
+      <SceneProperties Length="7/8" Page="2" Title="">
+        <Summary>
+          <Paragraph>
+            <Text>Synopsis of the second scene.</Text>
+          </Paragraph>
+        </Summary>
+      </SceneProperties>
+      <Text>EXT. STREET - NIGHT</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text Style="Italic">Italic.</Text>
+      <Text> </Text>
+      <Text Style="Bold">Bold.</Text>
+      <Text> </Text>
+      <Text Style="Bold+Italic">Bold italic.</Text>
+      <Text> </Text>
+      <Text Style="Underline">Underline.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text Style="Bold+Underline">Bold underline.</Text>
+      <Text> </Text>
+      <Text Style="Italic+Underline">Italic underline.</Text>
+      <Text> </Text>
+      <Text Style="Bold">Bold with </Text>
+      <Text Style="Bold+Italic">italic</Text>
+      <Text Style="Bold"> inside.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>Escaped markers: *not italic*, _not underlined_, 5 * 3.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>XML characters: Tom &amp; Jerry, 3 &lt; 5 &gt; 2, "double quotes", 'single quotes'.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>French text: « Où êtes-vous ? » — Ça va, l'été dernier… Œuvre, cœur, naïve, Noël.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>Curly quotes and dashes: ‘single’, “double”, en – dash, em — dash.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <ScriptNote>
+        <Paragraph>
+          <Text>This is an inline note.</Text>
+        </Paragraph>
+      </ScriptNote>
+      <Text>Action with an inline note. The sentence continues.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <ScriptNote>
+        <Paragraph>
+          <Text>This is a note on its own line.</Text>
+        </Paragraph>
+      </ScriptNote>
+      <ScriptNote>
+        <Paragraph>
+          <Text>First line of the note.</Text>
+        </Paragraph>
+        <Paragraph>
+          <Text>Second line of the note.</Text>
+        </Paragraph>
+      </ScriptNote>
+      <Text>Action with a note on two lines.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>Action with an inline boneyard  that should disappear.</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text Style="Italic">♫ These are lyrics,
+♫ on two lines.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>BOB</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text Style="Italic">♫ Lyrics inside dialogue.</Text>
+    </Paragraph>
+    <Paragraph Type="Action" Alignment="Center">
+      <Text>CENTERED TEXT</Text>
+    </Paragraph>
+    <Paragraph Type="Transition">
+      <Text>SMASH CUT TO:</Text>
+    </Paragraph>
+    <Paragraph Type="Scene Heading" Number="2">
+      <SceneProperties Length="1/8" Page="3" Title=""/>
+      <Text>INT./EXT. CAR - MOVING - DAY</Text>
+    </Paragraph>
+    <Paragraph Type="Scene Heading" Number="3">
+      <SceneProperties Length="1/8" Page="3" Title=""/>
+      <Text>I/E PLATFORM - MORNING</Text>
+    </Paragraph>
+    <Paragraph Type="Scene Heading">
+      <SceneProperties Length="1/8" Page="3" Title=""/>
+      <Text>EST. CITY SKYLINE - DAWN</Text>
+    </Paragraph>
+    <Paragraph Type="Scene Heading" Number="4">
+      <SceneProperties Length="1/8" Page="3" Title=""/>
+      <Text>FORCED SCENE HEADING WITHOUT PREFIX</Text>
+    </Paragraph>
+    <Paragraph Type="Scene Heading">
+      <SceneProperties Length="7/8" Page="3" Title=""/>
+      <Text>int. lowercase heading - night</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>Action before a page break.</Text>
+    </Paragraph>
+    <Paragraph Type="Action" StartsNewPage="Yes">
+      <Text>Action after the page break.</Text>
+    </Paragraph>
+    <Paragraph Type="Transition">
+      <Text>FADE OUT.</Text>
+    </Paragraph>
+    <Paragraph Type="Action" Alignment="Center">
+      <Text>THE END</Text>
+    </Paragraph>
+  </Content>
+  <HeaderAndFooter HeaderFirstPage="No" HeaderVisible="Yes" FooterFirstPage="No" FooterVisible="No" StartingPage="1">
+    <Header>
+      <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="-1.00" SpaceBefore="0" Spacing="1" StartsNewPage="No">
+        <DynamicLabel Type="Page #"/>
+        <Text>.</Text>
+      </Paragraph>
+    </Header>
+    <Footer>
+      <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="-1.00" SpaceBefore="0" Spacing="1" StartsNewPage="No"/>
+    </Footer>
+  </HeaderAndFooter>
+  <PageLayout BackgroundColor="#FFFFFFFFFFFF" DocumentLeading="Normal" FooterMargin="36" ForegroundColor="#000000000000" HeaderMargin="36" InvisiblesColor="#808080808080" TopMargin="72" BottomMargin="72" BreakDialogueAndActionAtSentences="True" UsesSmartQuotes="No">
+    <AutoCastList AddParentheses="Yes" AutomaticallyGenerate="No" CastListElement="Cast List"/>
+  </PageLayout>
+  <ElementSettings Type="General">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/>
+    <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+    <Behavior PaginateAs="General" ReturnKey="General" Shortcut="0"/>
+  </ElementSettings>
+  <ElementSettings Type="Scene Heading">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style="Bold+AllCaps"/>
+    <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="24" Spacing="1.0" StartsNewPage="No"/>
+    <Behavior PaginateAs="Scene Heading" ReturnKey="Action" Shortcut="1"/>
+  </ElementSettings>
+  <ElementSettings Type="Action">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/>
+    <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/>
+    <Behavior PaginateAs="Action" ReturnKey="Action" Shortcut="2"/>
+  </ElementSettings>
+  <ElementSettings Type="Character">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/>
+    <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="4.00" RightIndent="7.50" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/>
+    <Behavior PaginateAs="Character" ReturnKey="Dialogue" Shortcut="3"/>
+  </ElementSettings>
+  <ElementSettings Type="Parenthetical">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/>
+    <ParagraphSpec FirstIndent="-0.10" Leading="Regular" Alignment="Left" LeftIndent="3.50" RightIndent="5.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+    <Behavior PaginateAs="Parenthetical" ReturnKey="Dialogue" Shortcut="4"/>
+  </ElementSettings>
+  <ElementSettings Type="Dialogue">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/>
+    <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="2.80" RightIndent="6.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+    <Behavior PaginateAs="Dialogue" ReturnKey="Action" Shortcut="5"/>
+  </ElementSettings>
+  <ElementSettings Type="Transition">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/>
+    <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Right" LeftIndent="5.50" RightIndent="7.00" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/>
+    <Behavior PaginateAs="Transition" ReturnKey="Scene Heading" Shortcut="6"/>
+  </ElementSettings>
+  <ElementSettings Type="Shot">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style="AllCaps"/>
+    <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/>
+    <Behavior PaginateAs="Scene Heading" ReturnKey="Action" Shortcut="7"/>
+  </ElementSettings>
+  <TitlePage>
+    <HeaderAndFooter FooterFirstPage="Yes" FooterVisible="No" HeaderFirstPage="No" HeaderVisible="Yes" StartingPage="1">
+      <Header>
+        <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="-1.00" SpaceBefore="0" Spacing="1" StartsNewPage="No">
+          <DynamicLabel Type="Page #"/>
+          <Text>.</Text>
+        </Paragraph>
+      </Header>
+      <Footer>
+        <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="-1.00" SpaceBefore="0" Spacing="1" StartsNewPage="No"/>
+      </Footer>
+    </HeaderAndFooter>
+    <Content>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Center" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text Style="Bold+Underline">REFERENCE SCRIPT</Text>
+      </Paragraph>
+      <Paragraph Type="General" Alignment="Center" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text>for FDX export</Text>
+      </Paragraph>
+      <Paragraph Type="General" Alignment="Center" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Center" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text>Written by</Text>
+      </Paragraph>
+      <Paragraph Type="General" Alignment="Center" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Center" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text>Jane Doe</Text>
+      </Paragraph>
+      <Paragraph Type="General" Alignment="Center" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Center" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text>Based on nothing at all</Text>
+      </Paragraph>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text>2026-11-07</Text>
+      </Paragraph>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text>Jane Doe</Text>
+      </Paragraph>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text>1 rue de l'Exemple</Text>
+      </Paragraph>
+      <Paragraph Type="General" Alignment="Left" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text>75000 Paris</Text>
+      </Paragraph>
+      <Paragraph Type="General" Alignment="Right" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="0" Spacing="1.0" StartsNewPage="No">
+        <Text>(c) 2026 Jane Doe</Text>
+      </Paragraph>
+    </Content>
+  </TitlePage>
+  <SmartType>
+    <Characters>
+      <Character>BOB</Character>
+      <Character>ÉLODIE</Character>
+      <Character>HANS</Character>
+      <Character>McCLANE</Character>
+      <Character>R2D2</Character>
+      <Character>ALICE</Character>
+    </Characters>
+    <Extensions>
+      <Extension>(V.O.)</Extension>
+      <Extension>(O.S.)</Extension>
+      <Extension>(O.C.)</Extension>
+      <Extension>(CONT'D)</Extension>
+      <Extension>(OFF)</Extension>
+      <Extension>(on the radio)</Extension>
+    </Extensions>
+    <SceneIntros Separator=". ">
+      <SceneIntro>INT</SceneIntro>
+      <SceneIntro>EXT</SceneIntro>
+      <SceneIntro>INT./EXT</SceneIntro>
+      <SceneIntro>I/E</SceneIntro>
+      <SceneIntro>EST</SceneIntro>
+    </SceneIntros>
+    <Locations>
+      <Location>HOUSE</Location>
+      <Location>STREET</Location>
+      <Location>CAR</Location>
+      <Location>PLATFORM</Location>
+      <Location>CITY SKYLINE</Location>
+      <Location>lowercase heading</Location>
+    </Locations>
+    <TimesOfDay Separator=" - ">
+      <TimeOfDay>DAY</TimeOfDay>
+      <TimeOfDay>NIGHT</TimeOfDay>
+      <TimeOfDay>MORNING</TimeOfDay>
+      <TimeOfDay>DAWN</TimeOfDay>
+    </TimesOfDay>
+    <Transitions>
+      <Transition>CUT TO:</Transition>
+      <Transition>FADE IN:</Transition>
+      <Transition>FADE OUT.</Transition>
+      <Transition>DISSOLVE TO:</Transition>
+      <Transition>SMASH CUT TO:</Transition>
+    </Transitions>
+  </SmartType>
+  <MoresAndContinueds>
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/>
+    <DialogueBreaks AutomaticCharacterContinueds="No" BottomOfPage="Yes" TopOfNext="Yes" DialogueBottom="(MORE)" DialogueTop="(CONT'D)"/>
+    <SceneBreaks ContinuedNumber="No" SceneBottomOfPage="No" SceneTopOfNext="No" SceneBottom="(CONTINUED)" SceneTop="CONTINUED:"/>
+  </MoresAndContinueds>
+  <SceneNumberOptions LeftLocation="0.75" RightLocation="7.38" ShowNumbersOnLeft="Yes" ShowNumbersOnRight="Yes">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/>
+  </SceneNumberOptions>
+</FinalDraft>

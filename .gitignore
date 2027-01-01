@@ -1,0 +1,30 @@
+node_modules/
+dist/
+out/
+.vscode-test/
+*.vsix
+.DS_Store
+# The owner's work plan.
+plan.md
+# Scripts, and what programs make from them, are private: Git refuses them everywhere. The ones
+# made up for this repository are named here, and in test/core/no-private-scripts.test.ts.
+*.fountain
+*.fdx
+*.fadein
+*.highland
+*.pdf
+*.html
+!examples/demo.fountain
+!examples/bilingual.fountain
+!scripts/pictures/The Last Train.fountain
+!test/fixtures/fdx/fadein-reference.fountain
+!test/fixtures/fdx/fadein-reference.fdx
+!test/fixtures/workspace/outline.fountain
+!test/fixtures/workspace/sample.fountain
+# Writers drop their own scripts beside the snapshots to test on them: nothing there is
+# committed but the snapshots of the two scripts of this repository.
+test/core/__snapshots__/*
+!test/core/__snapshots__/demo.*
+!test/core/__snapshots__/fadein-reference.*
+# fountain.io sample scripts, downloaded by "npm run samples" (not ours to publish)
+test/fixtures/samples/

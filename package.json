@@ -1,0 +1,2276 @@
+{
+  "name": "fountain-screenplay-studio",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.31.3",
+  "publisher": "ericcardere",
+  "author": "Eric Cardere",
+  "license": "MIT",
+  "homepage": "https://github.com/ericcardere/fountain-screenplay-studio#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ericcardere/fountain-screenplay-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ericcardere/fountain-screenplay-studio/issues"
+  },
+  "qna": false,
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#2a45c2",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "fountain",
+    "screenplay",
+    "screenwriting",
+    "scénario",
+    "final draft",
+    "fdx",
+    "fadein",
+    "fade in",
+    "bilingual",
+    "translation"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onWebviewPanel:fountainScreenplayStudio.preview"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "fountain",
+        "aliases": [
+          "Fountain",
+          "fountain"
+        ],
+        "extensions": [
+          ".fountain"
+        ],
+        "icon": {
+          "light": "./media/fountain-file-light.svg",
+          "dark": "./media/fountain-file-dark.svg"
+        },
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "fountain",
+        "scopeName": "text.fountain",
+        "path": "./syntaxes/fountain.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "fountainScreenplayStudio.preview.openToSide",
+        "title": "%command.openPreviewToSide%",
+        "category": "Fountain",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "fountainScreenplayStudio.preview.open",
+        "title": "%command.openPreview%",
+        "category": "Fountain",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "fountainScreenplayStudio.characters.speeches",
+        "title": "%command.characters_speeches%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.characters.rename",
+        "title": "%command.characters_rename%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.stats.open",
+        "title": "%command.statsOpen%",
+        "category": "Fountain",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "fountainScreenplayStudio.titlePage.edit",
+        "title": "%command.titlePageEdit%",
+        "category": "Fountain",
+        "icon": "$(book)"
+      },
+      {
+        "command": "fountainScreenplayStudio.export.choose",
+        "title": "%command.exportChoose%",
+        "category": "Fountain",
+        "icon": "$(export)"
+      },
+      {
+        "command": "fountainScreenplayStudio.export.pdf",
+        "title": "%command.exportPdf%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.export.pdfOptions",
+        "title": "%command.exportPdfOptions%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.export.html",
+        "title": "%command.exportHtml%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.translations.choose",
+        "title": "%command.translationsChoose%",
+        "category": "Fountain",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "fountainScreenplayStudio.translations.add",
+        "title": "%command.translationsAdd%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.export.fdx",
+        "title": "%command.exportFdx%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.import.fdx",
+        "title": "%command.importFdx%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.export.fadein",
+        "title": "%command.exportFadeIn%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.import.fadein",
+        "title": "%command.importFadeIn%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.tidy.choose",
+        "title": "%command.tidyChoose%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.lint.fixObvious",
+        "title": "%command.fixObvious%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.formatScript",
+        "title": "%command.formatScript%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.format.bold",
+        "title": "%command.format_bold%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.format.italic",
+        "title": "%command.format_italic%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.format.underline",
+        "title": "%command.format_underline%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.format.note",
+        "title": "%command.format_note%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.format.boneyard",
+        "title": "%command.format_boneyard%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.scenes.numbers",
+        "title": "%command.scenes_numbers%",
+        "category": "Fountain",
+        "icon": "$(symbol-numeric)"
+      },
+      {
+        "command": "fountainScreenplayStudio.scenes.number",
+        "title": "%command.scenes_number%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.scenes.renumber",
+        "title": "%command.scenes_renumber%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.scenes.removeNumbers",
+        "title": "%command.scenes_removeNumbers%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.scenes.changeNumber",
+        "title": "%command.scenes_changeNumber%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.scenes.removeNumber",
+        "title": "%command.scenes_removeNumber%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.scenes.reviewHeadings",
+        "title": "%command.scenes_reviewHeadings%",
+        "category": "Fountain",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "fountainScreenplayStudio.views.characters.sortBySpeeches",
+        "title": "%command.sortBySpeeches%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.views.characters.sortByAppearance",
+        "title": "%command.sortByAppearance%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.views.characters.sortByName",
+        "title": "%command.sortByName%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.views.places.sortByScenes",
+        "title": "%command.sortByScenes%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.views.places.sortByName",
+        "title": "%command.sortByName%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.views.goTo",
+        "title": "%command.goTo%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.views.scenes.groupBySection",
+        "title": "%command.groupBySection%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.views.scenes.flatList",
+        "title": "%command.flatList%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.headings.apply",
+        "title": "%command.headings_apply%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.headings.fixEverywhere",
+        "title": "%command.headings_fixEverywhere%",
+        "category": "Fountain",
+        "icon": "$(replace-all)"
+      },
+      {
+        "command": "fountainScreenplayStudio.headings.reviewFrom",
+        "title": "%command.headings_reviewFrom%",
+        "category": "Fountain",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "fountainScreenplayStudio.headings.showAll",
+        "title": "%command.headings_showAll%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.headings.showProblems",
+        "title": "%command.headings_showProblems%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.script.new",
+        "title": "%command.newScript%",
+        "category": "Fountain",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "fountainScreenplayStudio.script.newFile",
+        "title": "%command.newFile%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.example.open",
+        "title": "%command.openExample%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.import.any",
+        "title": "%command.importAny%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.firstSteps",
+        "title": "%command.firstSteps%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.guide.open",
+        "title": "%command.guide%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.problem.report",
+        "title": "%command.reportProblem%",
+        "category": "Fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.syntax.open",
+        "title": "%command.syntaxReminder%",
+        "category": "Fountain",
+        "icon": "$(question)"
+      },
+      {
+        "command": "fountainScreenplayStudio.settings.open",
+        "title": "%command.settings%",
+        "category": "Fountain",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "fountainScreenplayStudio.page.choosePaper",
+        "title": "%command.choosePaper%",
+        "category": "Fountain"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "fountainScreenplayStudio.preview.openToSide",
+          "when": "editorLangId == fountain",
+          "group": "navigation@1"
+        },
+        {
+          "submenu": "fountainScreenplayStudio.export",
+          "when": "editorLangId == fountain || activeWebviewPanelId == 'fountainScreenplayStudio.preview'",
+          "group": "navigation@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.translations.choose",
+          "when": "editorLangId == fountain && fountainScreenplayStudio.editor.hasTranslations",
+          "group": "navigation@3"
+        },
+        {
+          "command": "fountainScreenplayStudio.translations.choose",
+          "when": "activeWebviewPanelId == 'fountainScreenplayStudio.preview' && fountainScreenplayStudio.preview.hasTranslations",
+          "group": "navigation@3"
+        },
+        {
+          "command": "fountainScreenplayStudio.stats.open",
+          "when": "editorLangId == fountain || activeWebviewPanelId == 'fountainScreenplayStudio.preview'",
+          "group": "fountainScreenplayStudio@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.lint.fixObvious",
+          "when": "editorLangId == fountain || activeWebviewPanelId == 'fountainScreenplayStudio.preview'",
+          "group": "fountainScreenplayStudio@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.formatScript",
+          "when": "editorLangId == fountain || activeWebviewPanelId == 'fountainScreenplayStudio.preview'",
+          "group": "fountainScreenplayStudio@3"
+        },
+        {
+          "command": "fountainScreenplayStudio.settings.open",
+          "when": "editorLangId == fountain || activeWebviewPanelId == 'fountainScreenplayStudio.preview'",
+          "group": "fountainScreenplayStudio@4"
+        },
+        {
+          "command": "fountainScreenplayStudio.import.fdx",
+          "when": "resourceExtname == .fdx",
+          "group": "fountainScreenplayStudio@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.import.fadein",
+          "when": "resourceExtname == .fadein",
+          "group": "fountainScreenplayStudio@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "fountainScreenplayStudio.preview.openToSide",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.preview.open",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.choose",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.pdf",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.pdfOptions",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.html",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.translations.choose",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.translations.add",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.fdx",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.fadein",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.tidy.choose",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.lint.fixObvious",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.formatScript",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.format.bold",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.format.italic",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.format.underline",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.format.note",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.format.boneyard",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.numbers",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.number",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.renumber",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.removeNumbers",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.changeNumber",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.removeNumber",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.reviewHeadings",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.stats.open",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.titlePage.edit",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.characters.speeches",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.characters.rename",
+          "when": "editorLangId == fountain || activeWebviewPanelId =~ /^fountainScreenplayStudio\\./"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.characters.sortBySpeeches",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.characters.sortByAppearance",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.characters.sortByName",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.places.sortByScenes",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.places.sortByName",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.goTo",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.scenes.groupBySection",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.scenes.flatList",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.apply",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.fixEverywhere",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.reviewFrom",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.showAll",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.showProblems",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.script.newFile",
+          "when": "false"
+        },
+        {
+          "command": "fountainScreenplayStudio.import.any",
+          "when": "false"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "fountainScreenplayStudio.preview.openToSide",
+          "when": "resourceLangId == fountain",
+          "group": "navigation"
+        },
+        {
+          "command": "fountainScreenplayStudio.stats.open",
+          "when": "resourceLangId == fountain",
+          "group": "fountainScreenplayStudio@0"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.pdf",
+          "when": "resourceLangId == fountain",
+          "group": "fountainScreenplayStudio@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.pdfOptions",
+          "when": "resourceLangId == fountain",
+          "group": "fountainScreenplayStudio@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.html",
+          "when": "resourceLangId == fountain",
+          "group": "fountainScreenplayStudio@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.fdx",
+          "when": "resourceLangId == fountain",
+          "group": "fountainScreenplayStudio@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.fadein",
+          "when": "resourceLangId == fountain",
+          "group": "fountainScreenplayStudio@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.import.fdx",
+          "when": "resourceExtname == .fdx",
+          "group": "fountainScreenplayStudio@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.import.fadein",
+          "when": "resourceExtname == .fadein",
+          "group": "fountainScreenplayStudio@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "fountainScreenplayStudio.characters.rename",
+          "when": "editorLangId == fountain",
+          "group": "1_modification@30"
+        },
+        {
+          "command": "fountainScreenplayStudio.characters.speeches",
+          "when": "editorLangId == fountain",
+          "group": "1_modification@31"
+        },
+        {
+          "submenu": "fountainScreenplayStudio.format",
+          "when": "editorLangId == fountain",
+          "group": "1_modification@9"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.numbers",
+          "when": "editorLangId == fountain",
+          "group": "1_modification@10"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.reviewHeadings",
+          "when": "editorLangId == fountain",
+          "group": "1_modification@11"
+        },
+        {
+          "command": "fountainScreenplayStudio.translations.add",
+          "when": "editorLangId == fountain && !editorReadonly",
+          "group": "1_modification@12"
+        }
+      ],
+      "fountainScreenplayStudio.format": [
+        {
+          "command": "fountainScreenplayStudio.format.bold",
+          "group": "1_emphasis@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.format.italic",
+          "group": "1_emphasis@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.format.underline",
+          "group": "1_emphasis@3"
+        },
+        {
+          "command": "fountainScreenplayStudio.format.note",
+          "group": "2_hidden@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.format.boneyard",
+          "group": "2_hidden@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "fountainScreenplayStudio.scenes.numbers",
+          "when": "view == fountainScreenplayStudio.scenes && fountainScreenplayStudio.hasScript",
+          "group": "navigation@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.scenes.flatList",
+          "when": "view == fountainScreenplayStudio.scenes && fountainScreenplayStudio.groupScenes",
+          "group": "view@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.scenes.groupBySection",
+          "when": "view == fountainScreenplayStudio.scenes && !fountainScreenplayStudio.groupScenes",
+          "group": "view@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.characters.sortBySpeeches",
+          "when": "view == fountainScreenplayStudio.characters && fountainScreenplayStudio.characterSort != 'speeches'",
+          "group": "sort@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.characters.sortByAppearance",
+          "when": "view == fountainScreenplayStudio.characters && fountainScreenplayStudio.characterSort != 'appearance'",
+          "group": "sort@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.characters.sortByName",
+          "when": "view == fountainScreenplayStudio.characters && fountainScreenplayStudio.characterSort != 'name'",
+          "group": "sort@3"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.places.sortByScenes",
+          "when": "view == fountainScreenplayStudio.places && fountainScreenplayStudio.placeSort != 'scenes'",
+          "group": "sort@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.views.places.sortByName",
+          "when": "view == fountainScreenplayStudio.places && fountainScreenplayStudio.placeSort != 'name'",
+          "group": "sort@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.reviewHeadings",
+          "when": "view == fountainScreenplayStudio.scenes && fountainScreenplayStudio.hasScript",
+          "group": "navigation@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.reviewHeadings",
+          "when": "view == fountainScreenplayStudio.headings && fountainScreenplayStudio.hasScript",
+          "group": "navigation@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.showAll",
+          "when": "view == fountainScreenplayStudio.headings && !fountainScreenplayStudio.headingsShowAll",
+          "group": "view@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.showProblems",
+          "when": "view == fountainScreenplayStudio.headings && fountainScreenplayStudio.headingsShowAll",
+          "group": "view@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "fountainScreenplayStudio.scenes.changeNumber",
+          "when": "view == fountainScreenplayStudio.scenes && viewItem =~ /^(scene|numberedScene)$/",
+          "group": "1_scene@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.scenes.removeNumber",
+          "when": "view == fountainScreenplayStudio.scenes && viewItem == numberedScene",
+          "group": "1_scene@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.characters.speeches",
+          "when": "view == fountainScreenplayStudio.characters && viewItem == character",
+          "group": "1_character@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.characters.rename",
+          "when": "view == fountainScreenplayStudio.characters && viewItem == character",
+          "group": "1_character@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.reviewFrom",
+          "when": "view == fountainScreenplayStudio.headings && viewItem == headingStop",
+          "group": "inline@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.reviewFrom",
+          "when": "view == fountainScreenplayStudio.headings && viewItem == headingStop",
+          "group": "1_heading@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.fixEverywhere",
+          "when": "view == fountainScreenplayStudio.headings && viewItem == headingFixEverywhere",
+          "group": "inline@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.headings.fixEverywhere",
+          "when": "view == fountainScreenplayStudio.headings && viewItem == headingFixEverywhere",
+          "group": "1_fix@1"
+        }
+      ],
+      "file/newFile": [
+        {
+          "command": "fountainScreenplayStudio.script.newFile",
+          "group": "file"
+        }
+      ],
+      "fountainScreenplayStudio.export": [
+        {
+          "command": "fountainScreenplayStudio.export.pdf",
+          "group": "1_export@1"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.pdfOptions",
+          "group": "1_export@2"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.html",
+          "group": "1_export@3"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.fdx",
+          "group": "2_export@4"
+        },
+        {
+          "command": "fountainScreenplayStudio.export.fadein",
+          "group": "2_export@5"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "fountainScreenplayStudio.preview.openToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.preview.open",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorLangId == fountain"
+      },
+      {
+        "command": "fountainScreenplayStudio.editor.enter",
+        "key": "enter",
+        "when": "editorTextFocus && editorLangId == fountain && config.fountainScreenplayStudio.editor.smartEnter && !editorReadonly && !editorHasMultipleSelections && !inSnippetMode && (!suggestWidgetVisible || !acceptSuggestionOnEnter)"
+      },
+      {
+        "command": "fountainScreenplayStudio.format.bold",
+        "key": "ctrl+b",
+        "mac": "cmd+b",
+        "when": "editorTextFocus && editorLangId == fountain && !editorReadonly"
+      },
+      {
+        "command": "fountainScreenplayStudio.format.italic",
+        "key": "ctrl+i",
+        "mac": "cmd+i",
+        "when": "editorTextFocus && editorLangId == fountain && !editorReadonly"
+      },
+      {
+        "command": "fountainScreenplayStudio.format.underline",
+        "key": "ctrl+u",
+        "mac": "cmd+u",
+        "when": "editorTextFocus && editorLangId == fountain && !editorReadonly"
+      }
+    ],
+    "configuration": [
+      {
+        "id": "fountainScreenplayStudio.page",
+        "title": "%config.section.page%",
+        "order": 1,
+        "properties": {
+          "fountainScreenplayStudio.page.size": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "a4",
+              "letter"
+            ],
+            "enumItemLabels": [
+              "%config.page.size.auto.label%",
+              "A4",
+              "US Letter"
+            ],
+            "enumDescriptions": [
+              "%config.page.size.auto%",
+              "%config.page.size.a4%",
+              "%config.page.size.letter%"
+            ],
+            "default": "auto",
+            "markdownDescription": "%config.page.size%",
+            "order": 1
+          },
+          "fountainScreenplayStudio.page.moreLabel": {
+            "type": "string",
+            "default": "(MORE)",
+            "markdownDescription": "%config.page.moreLabel%",
+            "order": 2
+          },
+          "fountainScreenplayStudio.page.continuedLabel": {
+            "type": "string",
+            "default": "(CONT'D)",
+            "markdownDescription": "%config.page.continuedLabel%",
+            "order": 3
+          },
+          "fountainScreenplayStudio.page.boldSceneHeadings": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.page.boldSceneHeadings%",
+            "order": 4
+          },
+          "fountainScreenplayStudio.page.translations": {
+            "type": "string",
+            "enum": [
+              "side",
+              "none",
+              "only"
+            ],
+            "enumDescriptions": [
+              "%config.page.translations.side%",
+              "%config.page.translations.none%",
+              "%config.page.translations.only%"
+            ],
+            "default": "side",
+            "markdownDescription": "%config.page.translations%",
+            "order": 4.5
+          },
+          "fountainScreenplayStudio.page.lyricsSymbol": {
+            "type": "string",
+            "enum": [
+              "beamedNotes",
+              "eighthNote",
+              "none"
+            ],
+            "enumItemLabels": [
+              "♫",
+              "♪",
+              "%config.page.lyricsSymbol.none.label%"
+            ],
+            "enumDescriptions": [
+              "%config.page.lyricsSymbol.beamedNotes%",
+              "%config.page.lyricsSymbol.eighthNote%",
+              "%config.page.lyricsSymbol.none%"
+            ],
+            "default": "beamedNotes",
+            "markdownDescription": "%config.page.lyricsSymbol%",
+            "order": 4.6
+          }
+        }
+      },
+      {
+        "id": "fountainScreenplayStudio.preview",
+        "title": "%config.section.preview%",
+        "order": 2,
+        "properties": {
+          "fountainScreenplayStudio.preview.theme": {
+            "type": "string",
+            "enum": [
+              "paper",
+              "dark",
+              "auto"
+            ],
+            "enumDescriptions": [
+              "%config.preview.theme.paper%",
+              "%config.preview.theme.dark%",
+              "%config.preview.theme.auto%"
+            ],
+            "default": "paper",
+            "markdownDescription": "%config.preview.theme%",
+            "order": 10
+          },
+          "fountainScreenplayStudio.preview.showNotes": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.preview.showNotes%",
+            "order": 11
+          },
+          "fountainScreenplayStudio.preview.showSynopses": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.preview.showSynopses%",
+            "order": 12
+          },
+          "fountainScreenplayStudio.preview.showSections": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.preview.showSections%",
+            "order": 13
+          },
+          "fountainScreenplayStudio.preview.showSceneNumbers": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.preview.showSceneNumbers%",
+            "order": 14
+          },
+          "fountainScreenplayStudio.preview.scrollSync": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.preview.scrollSync%",
+            "order": 15
+          }
+        }
+      },
+      {
+        "id": "fountainScreenplayStudio.checks",
+        "title": "%config.section.checks%",
+        "order": 3,
+        "properties": {
+          "fountainScreenplayStudio.checks.enabled": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.checks.enabled%",
+            "order": 20
+          },
+          "fountainScreenplayStudio.checks.rules": {
+            "type": "object",
+            "default": {},
+            "markdownDescription": "%config.checks.rules%",
+            "additionalProperties": false,
+            "properties": {
+              "scene-heading-spacing": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.scene-heading-spacing%"
+              },
+              "scene-heading-typo": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.scene-heading-typo%"
+              },
+              "scene-heading-prefix": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.scene-heading-prefix%"
+              },
+              "scene-heading-separator": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.scene-heading-separator%"
+              },
+              "scene-heading-case": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.scene-heading-case%"
+              },
+              "scene-heading-time": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "off",
+                "markdownDescription": "%lint.rule.scene-heading-time%"
+              },
+              "scene-heading-place-variant": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.scene-heading-place-variant%"
+              },
+              "empty-scene": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.empty-scene%"
+              },
+              "scene-number-duplicate": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.scene-number-duplicate%"
+              },
+              "scene-number-order": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.scene-number-order%"
+              },
+              "scene-number-partial": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.scene-number-partial%"
+              },
+              "transition-spacing": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.transition-spacing%"
+              },
+              "transition-trailing-space": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.transition-trailing-space%"
+              },
+              "transition-space-before-colon": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.transition-space-before-colon%"
+              },
+              "likely-transition": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.likely-transition%"
+              },
+              "centered-unbalanced": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.centered-unbalanced%"
+              },
+              "character-name-typo": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.character-name-typo%"
+              },
+              "character-introduction": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.character-introduction%"
+              },
+              "character-extension-unknown": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.character-extension-unknown%"
+              },
+              "unintended-character": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.unintended-character%"
+              },
+              "character-blank-after": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.character-blank-after%"
+              },
+              "parenthetical-unclosed": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.parenthetical-unclosed%"
+              },
+              "parenthetical-outside-dialogue": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.parenthetical-outside-dialogue%"
+              },
+              "dual-dialogue-caret": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.dual-dialogue-caret%"
+              },
+              "note-blank-line": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "error",
+                "markdownDescription": "%lint.rule.note-blank-line%"
+              },
+              "unclosed-note": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "error",
+                "markdownDescription": "%lint.rule.unclosed-note%"
+              },
+              "unclosed-boneyard": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "error",
+                "markdownDescription": "%lint.rule.unclosed-boneyard%"
+              },
+              "unclosed-emphasis": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.unclosed-emphasis%"
+              },
+              "emphasis-space-before-close": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.emphasis-space-before-close%"
+              },
+              "odd-emphasis-markers": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.odd-emphasis-markers%"
+              },
+              "unnecessary-force": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "off",
+                "markdownDescription": "%lint.rule.unnecessary-force%"
+              },
+              "font-marker": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.font-marker%"
+              },
+              "translation-mark": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.translation-mark%"
+              },
+              "title-page-empty-key": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.title-page-empty-key%"
+              },
+              "title-page-missing-blank-line": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.title-page-missing-blank-line%"
+              },
+              "title-page-misplaced": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.title-page-misplaced%"
+              },
+              "title-page-unknown-key": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.title-page-unknown-key%"
+              },
+              "title-page-french-key": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.title-page-french-key%"
+              },
+              "trailing-whitespace": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "off",
+                "markdownDescription": "%lint.rule.trailing-whitespace%"
+              },
+              "leading-whitespace": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.leading-whitespace%"
+              },
+              "whitespace-only-line": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.whitespace-only-line%"
+              },
+              "consecutive-blank-lines": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.consecutive-blank-lines%"
+              },
+              "tab-character": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.tab-character%"
+              },
+              "mixed-line-endings": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "info",
+                "markdownDescription": "%lint.rule.mixed-line-endings%"
+              },
+              "line-separator": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.line-separator%"
+              },
+              "narrow-no-break-space": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.narrow-no-break-space%"
+              },
+              "no-break-space-emphasis": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.no-break-space-emphasis%"
+              },
+              "ellipsis-character": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.ellipsis-character%"
+              },
+              "lint-directive": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "default": "warning",
+                "markdownDescription": "%lint.rule.lint-directive%"
+              }
+            },
+            "order": 21
+          },
+          "fountainScreenplayStudio.checks.timesOfDay": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "DAY",
+              "NIGHT",
+              "MORNING",
+              "AFTERNOON",
+              "EVENING",
+              "DAWN",
+              "DUSK",
+              "SUNRISE",
+              "SUNSET",
+              "NOON",
+              "MIDNIGHT",
+              "CONTINUOUS",
+              "LATER",
+              "MOMENTS LATER",
+              "SAME TIME",
+              "SAME",
+              "MAGIC HOUR",
+              "EARLY MORNING",
+              "LATE AFTERNOON",
+              "LATE NIGHT",
+              "TWILIGHT",
+              "NIGHTFALL",
+              "JOUR",
+              "NUIT",
+              "MATIN",
+              "MATINÉE",
+              "PETIT MATIN",
+              "APRÈS-MIDI",
+              "SOIR",
+              "SOIRÉE",
+              "AUBE",
+              "AURORE",
+              "CRÉPUSCULE",
+              "LEVER DU JOUR",
+              "LEVER DU SOLEIL",
+              "COUCHER DU SOLEIL",
+              "FIN DE JOURNÉE",
+              "MIDI",
+              "MINUIT",
+              "CONTINU",
+              "SUITE",
+              "PLUS TARD",
+              "UN PEU PLUS TARD",
+              "MÊME MOMENT",
+              "AU MÊME MOMENT",
+              "TOMBÉE DU JOUR",
+              "TOMBÉE DE LA NUIT",
+              "PETIT JOUR",
+              "FIN D'APRÈS-MIDI",
+              "DÉBUT DE SOIRÉE",
+              "FIN DE SOIRÉE",
+              "NUIT TOMBANTE"
+            ],
+            "markdownDescription": "%config.checks.timesOfDay%",
+            "order": 22
+          },
+          "fountainScreenplayStudio.checks.characterExtensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "V.O.",
+              "O.S.",
+              "O.C.",
+              "CONT'D",
+              "CONT.",
+              "CONT",
+              "PRE-LAP",
+              "FILTERED",
+              "ON PHONE",
+              "ON THE PHONE",
+              "PHONE",
+              "INTO PHONE",
+              "OVER PHONE",
+              "ON SPEAKER",
+              "SPEAKERPHONE",
+              "ON VIDEO",
+              "VIDEO",
+              "VIDEO CALL",
+              "ON SCREEN",
+              "ON TV",
+              "TV",
+              "ON RADIO",
+              "ON THE RADIO",
+              "RADIO",
+              "OVER RADIO",
+              "ON INTERCOM",
+              "INTERCOM",
+              "OVER INTERCOM",
+              "ON WALKIE",
+              "WALKIE-TALKIE",
+              "MEGAPHONE",
+              "ON MIC",
+              "RECORDING",
+              "RECORDED",
+              "ON RECORDING",
+              "VOICEMAIL",
+              "ANSWERING MACHINE",
+              "TEXT",
+              "ON TEXT",
+              "THOUGHTS",
+              "SINGING",
+              "SUBTITLED",
+              "IN ENGLISH",
+              "IN FRENCH",
+              "IN SPANISH",
+              "OFF",
+              "HC",
+              "H.C.",
+              "SUITE",
+              "VOIX OFF",
+              "HORS CHAMP",
+              "IN",
+              "AU TÉLÉPHONE",
+              "AU TÉL.",
+              "AU TEL",
+              "TÉLÉPHONE",
+              "TÉL.",
+              "EN VISIO",
+              "VISIO",
+              "EN VISIOCONFÉRENCE",
+              "EN VIDÉO",
+              "VIDÉO",
+              "HAUT-PARLEUR",
+              "AU HAUT-PARLEUR",
+              "EN HAUT-PARLEUR",
+              "INTERPHONE",
+              "À L'INTERPHONE",
+              "TALKIE",
+              "AU TALKIE",
+              "TALKIE-WALKIE",
+              "MÉGAPHONE",
+              "AU MÉGAPHONE",
+              "MICRO",
+              "AU MICRO",
+              "À LA RADIO",
+              "À LA TÉLÉ",
+              "À LA TV",
+              "TÉLÉ",
+              "À L'ÉCRAN",
+              "ÉCRAN",
+              "SUR L'ÉCRAN",
+              "ENREGISTREMENT",
+              "ENREGISTRÉ",
+              "MESSAGE",
+              "MESSAGE VOCAL",
+              "RÉPONDEUR",
+              "SUR LE RÉPONDEUR",
+              "MESSAGERIE",
+              "SMS",
+              "PAR SMS",
+              "TEXTO",
+              "PENSÉE",
+              "PENSÉES",
+              "EN PENSÉE",
+              "CHANTÉ",
+              "EN CHANTANT",
+              "SOUS-TITRÉ",
+              "EN ANGLAIS",
+              "EN FRANÇAIS",
+              "EN ESPAGNOL",
+              "EN ALLEMAND",
+              "EN ITALIEN"
+            ],
+            "markdownDescription": "%config.checks.characterExtensions%",
+            "order": 23
+          },
+          "fountainScreenplayStudio.checks.transitions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "FADE OUT",
+              "FADE TO BLACK",
+              "CUT TO BLACK",
+              "SMASH CUT",
+              "MATCH CUT",
+              "JUMP CUT",
+              "DISSOLVE",
+              "FONDU AU NOIR",
+              "FONDU ENCHAÎNÉ",
+              "FONDU",
+              "ENCHAÎNÉ",
+              "ENCHAÎNÉ SUR",
+              "COUPE FRANCHE",
+              "COUPE SUR",
+              "CUT",
+              "NOIR",
+              "FERMETURE AU NOIR",
+              "RACCORD",
+              "SAUT"
+            ],
+            "markdownDescription": "%config.checks.transitions%",
+            "order": 24
+          }
+        }
+      },
+      {
+        "id": "fountainScreenplayStudio.pdfAndHtml",
+        "title": "%config.section.pdfAndHtml%",
+        "order": 4,
+        "properties": {
+          "fountainScreenplayStudio.pdfAndHtml.sceneNumbers": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.pdfAndHtml.sceneNumbers%",
+            "order": 25
+          },
+          "fountainScreenplayStudio.pdfAndHtml.notes": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "%config.pdfAndHtml.notes%",
+            "order": 26
+          },
+          "fountainScreenplayStudio.pdfAndHtml.header": {
+            "type": "string",
+            "default": "",
+            "markdownDescription": "%config.pdfAndHtml.header%",
+            "order": 27
+          }
+        }
+      },
+      {
+        "id": "fountainScreenplayStudio.finalDraft",
+        "title": "%config.section.finalDraft%",
+        "order": 5,
+        "properties": {
+          "fountainScreenplayStudio.finalDraft.sections": {
+            "type": "string",
+            "enum": [
+              "note",
+              "summary",
+              "omit"
+            ],
+            "enumDescriptions": [
+              "%config.finalDraft.sections.note%",
+              "%config.finalDraft.sections.summary%",
+              "%config.finalDraft.sections.omit%"
+            ],
+            "default": "note",
+            "markdownDescription": "%config.finalDraft.sections%",
+            "order": 30
+          },
+          "fountainScreenplayStudio.finalDraft.synopses": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "note",
+              "omit"
+            ],
+            "enumDescriptions": [
+              "%config.finalDraft.synopses.summary%",
+              "%config.finalDraft.synopses.note%",
+              "%config.finalDraft.synopses.omit%"
+            ],
+            "default": "summary",
+            "markdownDescription": "%config.finalDraft.synopses%",
+            "order": 31
+          },
+          "fountainScreenplayStudio.finalDraft.notes": {
+            "type": "string",
+            "enum": [
+              "note",
+              "omit"
+            ],
+            "enumDescriptions": [
+              "%config.finalDraft.notes.note%",
+              "%config.finalDraft.notes.omit%"
+            ],
+            "default": "note",
+            "markdownDescription": "%config.finalDraft.notes%",
+            "order": 32
+          },
+          "fountainScreenplayStudio.finalDraft.hiddenText": {
+            "type": "string",
+            "enum": [
+              "omit",
+              "note"
+            ],
+            "enumDescriptions": [
+              "%config.finalDraft.hiddenText.omit%",
+              "%config.finalDraft.hiddenText.note%"
+            ],
+            "default": "omit",
+            "markdownDescription": "%config.finalDraft.hiddenText%",
+            "order": 33
+          },
+          "fountainScreenplayStudio.finalDraft.lyrics": {
+            "type": "string",
+            "enum": [
+              "dialogue",
+              "action"
+            ],
+            "enumDescriptions": [
+              "%config.finalDraft.lyrics.dialogue%",
+              "%config.finalDraft.lyrics.action%"
+            ],
+            "default": "dialogue",
+            "markdownDescription": "%config.finalDraft.lyrics%",
+            "order": 34
+          },
+          "fountainScreenplayStudio.finalDraft.translations": {
+            "type": "string",
+            "enum": [
+              "dual",
+              "under"
+            ],
+            "enumDescriptions": [
+              "%config.finalDraft.translations.dual%",
+              "%config.finalDraft.translations.under%"
+            ],
+            "default": "dual",
+            "markdownDescription": "%config.finalDraft.translations%",
+            "order": 35
+          }
+        }
+      },
+      {
+        "id": "fountainScreenplayStudio.editor",
+        "title": "%config.section.editor%",
+        "order": 6,
+        "properties": {
+          "fountainScreenplayStudio.editor.smartEnter": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.editor.smartEnter%",
+            "order": 40
+          },
+          "fountainScreenplayStudio.editor.completion": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.editor.completion%",
+            "order": 41
+          },
+          "fountainScreenplayStudio.editor.pageBreaks": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "%config.editor.pageBreaks%",
+            "order": 42
+          }
+        }
+      },
+      {
+        "id": "fountainScreenplayStudio.formatScript",
+        "title": "%config.section.formatScript%",
+        "order": 7,
+        "properties": {
+          "fountainScreenplayStudio.formatScript.rules": {
+            "type": "object",
+            "default": {},
+            "markdownDescription": "%config.formatScript.rules%",
+            "additionalProperties": false,
+            "properties": {
+              "line-endings": {
+                "type": "boolean",
+                "default": true,
+                "markdownDescription": "%formatter.rule.line-endings%"
+              },
+              "trailing-spaces": {
+                "type": "boolean",
+                "default": true,
+                "markdownDescription": "%formatter.rule.trailing-spaces%"
+              },
+              "blank-lines": {
+                "type": "boolean",
+                "default": true,
+                "markdownDescription": "%formatter.rule.blank-lines%"
+              },
+              "file-edges": {
+                "type": "boolean",
+                "default": true,
+                "markdownDescription": "%formatter.rule.file-edges%"
+              },
+              "scene-heading-case": {
+                "type": "boolean",
+                "default": true,
+                "markdownDescription": "%formatter.rule.scene-heading-case%"
+              },
+              "scene-heading-spaces": {
+                "type": "boolean",
+                "default": true,
+                "markdownDescription": "%formatter.rule.scene-heading-spaces%"
+              },
+              "ellipsis": {
+                "type": "boolean",
+                "default": true,
+                "markdownDescription": "%formatter.rule.ellipsis%"
+              },
+              "no-break-space": {
+                "type": "boolean",
+                "default": true,
+                "markdownDescription": "%formatter.rule.no-break-space%"
+              }
+            },
+            "order": 28
+          }
+        }
+      }
+    ],
+    "colors": [
+      {
+        "id": "fountainScreenplayStudio.pageBreak",
+        "description": "%color.pageBreak%",
+        "defaults": {
+          "dark": "editorCodeLens.foreground",
+          "light": "editorCodeLens.foreground",
+          "highContrast": "editorCodeLens.foreground",
+          "highContrastLight": "editorCodeLens.foreground"
+        }
+      },
+      {
+        "id": "fountainScreenplayStudio.translation",
+        "description": "%color.translation%",
+        "defaults": {
+          "dark": "charts.purple",
+          "light": "charts.purple",
+          "highContrast": "charts.purple",
+          "highContrastLight": "charts.purple"
+        }
+      },
+      {
+        "id": "fountainScreenplayStudio.translatedWords",
+        "description": "%color.translatedWords%",
+        "defaults": {
+          "dark": "editor.wordHighlightBackground",
+          "light": "editor.wordHighlightBackground",
+          "highContrast": "editor.wordHighlightBackground",
+          "highContrastLight": "editor.wordHighlightBackground"
+        }
+      }
+    ],
+    "semanticTokenTypes": [
+      {
+        "id": "fountainSceneHeading",
+        "description": "%semanticTokens.sceneHeading%"
+      },
+      {
+        "id": "fountainSceneNumber",
+        "description": "%semanticTokens.sceneNumber%"
+      },
+      {
+        "id": "fountainCharacter",
+        "description": "%semanticTokens.character%"
+      },
+      {
+        "id": "fountainCharacterExtension",
+        "description": "%semanticTokens.characterExtension%"
+      },
+      {
+        "id": "fountainParenthetical",
+        "description": "%semanticTokens.parenthetical%"
+      },
+      {
+        "id": "fountainDialogue",
+        "description": "%semanticTokens.dialogue%"
+      },
+      {
+        "id": "fountainTransition",
+        "description": "%semanticTokens.transition%"
+      },
+      {
+        "id": "fountainTitleKey",
+        "description": "%semanticTokens.titleKey%"
+      },
+      {
+        "id": "fountainTitleValue",
+        "description": "%semanticTokens.titleValue%"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "fountain",
+        "scopes": {
+          "fountainSceneHeading": [
+            "entity.name.function.scene-heading.fountain"
+          ],
+          "fountainSceneNumber": [
+            "constant.numeric.scene-number.fountain"
+          ],
+          "fountainCharacter": [
+            "entity.name.tag.character.fountain"
+          ],
+          "fountainCharacterExtension": [
+            "entity.other.attribute-name.character-extension.fountain"
+          ],
+          "fountainParenthetical": [
+            "variable.parameter.parenthetical.fountain"
+          ],
+          "fountainDialogue": [
+            "meta.dialogue.fountain"
+          ],
+          "fountainTransition": [
+            "keyword.control.transition.fountain"
+          ],
+          "fountainTitleKey": [
+            "support.type.property-name.title-page.fountain"
+          ],
+          "fountainTitleValue": [
+            "string.unquoted.title-page.fountain"
+          ]
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[fountain]": {
+        "editor.semanticHighlighting.enabled": true,
+        "editor.wordWrap": "on",
+        "files.trimTrailingWhitespace": false,
+        "editor.wordBasedSuggestions": "off",
+        "editor.acceptSuggestionOnEnter": "off",
+        "editor.lightbulb.enabled": "on",
+        "editor.inlayHints.enabled": "on",
+        "editor.unicodeHighlight.allowedCharacters": {
+          "\u00a0": true,
+          "\u202f": true,
+          "\u2009": true,
+          "‑": true,
+          "‘": true,
+          "×": true,
+          "−": true
+        }
+      }
+    },
+    "submenus": [
+      {
+        "id": "fountainScreenplayStudio.format",
+        "label": "%submenu.format%"
+      },
+      {
+        "id": "fountainScreenplayStudio.export",
+        "label": "%command.exportChoose%",
+        "icon": "$(export)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "fountainScreenplayStudio",
+          "title": "%viewContainer.title%",
+          "icon": "media/views-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "fountainScreenplayStudio": [
+        {
+          "id": "fountainScreenplayStudio.actions",
+          "name": "%view.actions%",
+          "icon": "media/views-icon.svg",
+          "initialSize": 9
+        },
+        {
+          "id": "fountainScreenplayStudio.scenes",
+          "name": "%view.scenes%",
+          "icon": "media/views-icon.svg",
+          "initialSize": 4,
+          "when": "fountainScreenplayStudio.hasScript"
+        },
+        {
+          "id": "fountainScreenplayStudio.characters",
+          "name": "%view.characters%",
+          "icon": "media/views-icon.svg",
+          "when": "fountainScreenplayStudio.hasScript",
+          "initialSize": 3
+        },
+        {
+          "id": "fountainScreenplayStudio.places",
+          "name": "%view.places%",
+          "icon": "media/views-icon.svg",
+          "when": "fountainScreenplayStudio.hasScript",
+          "initialSize": 3,
+          "visibility": "collapsed"
+        },
+        {
+          "id": "fountainScreenplayStudio.headings",
+          "name": "%view.headings%",
+          "icon": "media/views-icon.svg",
+          "when": "fountainScreenplayStudio.hasScript",
+          "initialSize": 1,
+          "visibility": "collapsed"
+        },
+        {
+          "type": "webview",
+          "id": "fountainScreenplayStudio.syntax",
+          "name": "%view.syntax%",
+          "icon": "media/views-icon.svg",
+          "visibility": "collapsed",
+          "initialSize": 1
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "fountainScreenplayStudio.actions",
+        "contents": "%view.welcome%",
+        "when": "!fountainScreenplayStudio.hasScript"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "firstSteps",
+        "title": "%walkthrough.title%",
+        "description": "%walkthrough.description%",
+        "steps": [
+          {
+            "id": "script",
+            "title": "%walkthrough.script.title%",
+            "description": "%walkthrough.script%",
+            "media": {
+              "markdown": "media/walkthrough/script.md"
+            },
+            "completionEvents": [
+              "onContext:fountainScreenplayStudio.hasScript",
+              "onCommand:fountainScreenplayStudio.script.new",
+              "onCommand:fountainScreenplayStudio.example.open"
+            ]
+          },
+          {
+            "id": "preview",
+            "title": "%walkthrough.preview.title%",
+            "description": "%walkthrough.preview%",
+            "media": {
+              "markdown": "media/walkthrough/preview.md"
+            },
+            "completionEvents": [
+              "onCommand:fountainScreenplayStudio.preview.openToSide",
+              "onCommand:fountainScreenplayStudio.preview.open"
+            ]
+          },
+          {
+            "id": "paper",
+            "title": "%walkthrough.paper.title%",
+            "description": "%walkthrough.paper%",
+            "media": {
+              "markdown": "media/walkthrough/paper.md"
+            },
+            "completionEvents": [
+              "onCommand:fountainScreenplayStudio.page.choosePaper",
+              "onSettingChanged:fountainScreenplayStudio.page.size"
+            ]
+          },
+          {
+            "id": "export",
+            "title": "%walkthrough.export.title%",
+            "description": "%walkthrough.export%",
+            "media": {
+              "markdown": "media/walkthrough/export.md"
+            },
+            "completionEvents": [
+              "onCommand:fountainScreenplayStudio.export.pdf",
+              "onCommand:fountainScreenplayStudio.export.pdfOptions",
+              "onCommand:fountainScreenplayStudio.export.html",
+              "onCommand:fountainScreenplayStudio.export.fdx",
+              "onCommand:fountainScreenplayStudio.export.fadein",
+              "onCommand:fountainScreenplayStudio.export.choose"
+            ]
+          },
+          {
+            "id": "panel",
+            "title": "%walkthrough.panel.title%",
+            "description": "%walkthrough.panel%",
+            "media": {
+              "markdown": "media/walkthrough/panel.md"
+            },
+            "completionEvents": [
+              "onView:fountainScreenplayStudio.actions",
+              "onCommand:fountainScreenplayStudio.syntax.open"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "build:prod": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p src/core/tsconfig.json && tsc -p src/webview/tsconfig.json && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "vitest bench --run",
+    "pretest:integration": "npm run build && tsc -p test/integration/tsconfig.json",
+    "test:integration": "vscode-test",
+    "check": "npm run typecheck && npm test",
+    "package": "npm run check && npm run build:prod && vsce package --no-dependencies",
+    "pictures": "node scripts/pictures/take.mjs",
+    "screenshot": "npm run build && tsc -p test/visual/tsconfig.json && vscode-test --config test/visual/vscode-test.mjs",
+    "icon": "node scripts/render-icon.mjs",
+    "samples": "node scripts/fetch-samples.mjs",
+    "notes-font": "esbuild scripts/notes-font.ts --bundle --platform=node --format=esm --outfile=out/notes-font.mjs --log-level=warning && node out/notes-font.mjs",
+    "test:l10n": "npm run build && tsc -p test/l10n/tsconfig.json && node test/l10n/run.mjs",
+    "sync:manifest": "esbuild scripts/sync-manifest.ts --bundle --platform=node --format=esm --outfile=out/sync-manifest.mjs --log-level=warning && node out/sync-manifest.mjs"
+  },
+  "devDependencies": {
+    "@types/mocha": "10.0.10",
+    "@types/node": "20.19.43",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-cli": "0.0.15",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vite": "8.3.6",
+    "vitest": "4.1.12",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
+  },
+  "l10n": "./l10n"
+}

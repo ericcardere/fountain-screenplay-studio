@@ -1,0 +1,176 @@
+──── page 1 (title) ────
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                      THE LAST TRAIN
+                                          to Lyon
+
+                                        Written by
+
+                                       Eric Cardere
+
+                                     An original story
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     Demonstration file for
+               November 7, 2026              Fountain Screenplay Studio. It
+               Eric Cardere                          uses every part of the
+               contact@example.com                         Fountain syntax.
+──── page 2 ────
+» # ACT ONE
+» = Élodie misses her train, and finds something she was not looking for.
+» ## The station
+            1  EXT. GARE DE LYON - NIGHT                                     1
+» = Establish the station, the rain, the clock.
+
+               Rain hammers the glass roof. The great clock reads 11:52.
+
+               ÉLODIE (30s, soaked, furious) runs across the concourse, a
+               suitcase bouncing behind her.
+
+                                        ÉLODIE
+                            Wait! Wait, please!
+
+               The doors of the last train slide shut. It pulls away.
+
+                                        ÉLODIE (CONT'D)
+                                  (to herself)
+                            Of course. Of course.
+
+
+            2  INT. STATION CAFÉ - CONTINUOUS                                2
+
+               A tiny café. One customer: MARC (60s), reading a newspaper
+               that is three days old.
+
+               The menu board, written in chalk:
+
+                   Café ........ 2,50 €
+                   Croissant ... 1,80 €
+                   Soupe ....... 4,00 €
+
+                                        MARC (O.S.)
+                            You can sit. Trains are not coming
+                            back for you.
+
+               Élodie sits, dripping, across from him.
+
+                                        ÉLODIE
+                            I wasn't asking.
+
+                                        MARC
+                            Nobody ever asks.
+
+                            That is the problem.
+» [[Should Marc be kinder here? Try a second version.]]
+
+               SHE LAUGHS.
+               She did not expect to.
+
+                                        MARC
+                                  (sliding a cup over)
+                            Coffee. On the house.
+
+                       ÉLODIE                         MARC
+               I don't drink coffee.          You do tonight.
+
+               The RADIO on the counter crackles to life.
+──── page 3 [2.] ────
+                                        RADIO (V.O.)
+                            ♫ La lune a perdu son billet
+                            ♫ Et s'endort au bout du quai
+
+                                        McKENZIE (on the phone)
+                            Marc? Are you still at the station?
+
+                                                               CUT TO:
+» ## The night
+
+
+           2A  I/E MARC'S OLD CAR - MOVING - NIGHT                           2A
+
+               Marc drives. Élodie watches the lights go by.
+» [[The car should feel older than both of them.]]
+
+                                        ÉLODIE
+                            Where are we going?
+
+                                        MARC
+                            Where the train was going.
+
+
+               INT. CAR - LATER
+
+               Lowercase scene headings work too, though uppercase is
+               easier to read.
+
+
+               FLASHBACK - LYON, 1985
+
+               A YOUNG MARC waits on the same platform, with the same
+               newspaper.
+
+                                   Twenty years earlier
+
+               Escaped characters stay as they are: 5 * 3 = 15, and _not
+               underlined_.
+
+               Bold and italic, bold and underlined, and italic and
+               underlined.
+
+                                                         SMASH CUT TO:
+
+
+               EST. LYON SKYLINE - DAWN
+
+               The city wakes up.
+──── page 4 [3.] ────
+» # ACT TWO
+               INT./EXT. PLATFORM 9 - MORNING
+
+                                        ROBOT 7
+                            Departure in two minutes.
+
+                                        ÉLODIE (OFF)
+                            I'll take the next one.
+
+                                                             FADE OUT.
+
+                                          THE END

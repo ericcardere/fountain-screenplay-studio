@@ -1,0 +1,5 @@
+{
+  "extends": "../integration/tsconfig.json",
+  "compilerOptions": { "outDir": "../../out/visual", "rootDir": "." },
+  "include": ["./**/*.ts"]
+}

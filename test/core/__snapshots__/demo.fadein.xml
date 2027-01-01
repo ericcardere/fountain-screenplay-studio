@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="Open Screenplay Format document" version="50">
+  <info uuid="68B3E3BA-D898-4C69-AF3E-3A94CE2E1743" draft_uuid="07B2CD2E-D902-4E6D-8A63-62F8ED108707" pagecount="3"/>
+  <settings page_width="2100" page_height="2970" margin_top="254" margin_bottom="260" margin_left="381" margin_right="195" normal_linesperinch="6.0" element_spacing="1.00" break_on_sentences="true" dialogue_continues="false" dialogue_pagebreaks="true" cont_text="(CONT'D)" more_text="(MORE)" scenes_continue="false" continued_text="CONTINUED" number_continued="true" scene_time_separator=" - " page_header="#." page_footer="" header_alignment="3" footer_alignment="3" header_first_page="false" footer_first_page="false" pages_locked="false" pages_combine="true" pagenumber_start="1" pagenumber_mode="1AB" revision="0" document_revision="-1" revision_mode="false" show_revisions="all" selected_revisions=""/>
+  <styles>
+    <style name="Normal Text" builtin="1" builtin_index="0" font="Courier Prime" size="12"/>
+    <style name="Scene Heading" builtin="1" builtin_index="1" basestyle="Normal Text" style_enter="Action" style_tab_after="Action" font="Courier Prime" size="12" bold="1" spacebefore="2.0" keepwithnext="1" numbering="true" number_locked="true" use_base_numbering="false" autoomit="false" number_skip_io="false" number_mode="1AB" omitted_text="OMITTED" number_start="1" number_format="#" number_reset_after="0" number_position="3" allcaps="1"/>
+    <style name="Action" builtin="1" builtin_index="2" basestyle="Normal Text" style_tab_before="Character" style_tab_after="Character" font="Courier Prime" size="12" spacebefore="1.0"/>
+    <style name="Character" builtin="1" builtin_index="3" basestyle="Normal Text" style_enter="Dialogue" style_tab_before="Action" style_tab_after="Action" font="Courier Prime" size="12" spacebefore="1.0" keepwithnext="1" leftindent="635"/>
+    <style name="Parenthetical" builtin="1" builtin_index="4" basestyle="Normal Text" style_enter="Dialogue" style_tab_before="Dialogue" style_tab_after="Dialogue" font="Courier Prime" size="12" keepwithnext="1" leftindent="508" rightindent="508"/>
+    <style name="Dialogue" builtin="1" builtin_index="5" basestyle="Normal Text" style_enter="Action" style_tab_before="Parenthetical" style_tab_after="Parenthetical" font="Courier Prime" size="12" leftindent="330" rightindent="254"/>
+    <style name="Transition" builtin="1" builtin_index="6" basestyle="Normal Text" style_enter="Scene Heading" style_tab_after="Action" font="Courier Prime" size="12" spacebefore="1.0" align="right" leftindent="1016" rightindent="127"/>
+    <style name="Shot" builtin="1" builtin_index="7" basestyle="Normal Text" style_enter="Action" style_tab_after="Action" font="Courier Prime" size="12" spacebefore="1.0" keepwithnext="1" allcaps="1"/>
+    <header_style basestyle="Normal Text"/>
+    <footer_style basestyle="Normal Text"/>
+  </styles>
+  <paragraphs>
+    <para number="1" note="# ACT ONE&#10;= Élodie misses her train, and finds something she was not looking for.&#10;&#10;## The station" synopsis="Establish the station, the rain, the clock.">
+      <style basestyle="Scene Heading"/>
+      <text>EXT. GARE DE LYON - NIGHT</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>Rain hammers the glass roof. The great clock reads </text>
+      <text italic="1">11:52</text>
+      <text>.</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>ÉLODIE (30s, soaked, furious) runs across the concourse, a suitcase bouncing behind her.</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>ÉLODIE</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>Wait! Wait, please!</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>The doors of the last train slide shut. It pulls away.</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>ÉLODIE (CONT'D)</text>
+    </para>
+    <para>
+      <style basestyle="Parenthetical"/>
+      <text>to herself</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>Of course. </text>
+      <text bold="1">Of course.</text>
+    </para>
+    <para number="2">
+      <style basestyle="Scene Heading"/>
+      <text>INT. STATION CAFÉ - CONTINUOUS</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>A tiny café. One customer: MARC (60s), reading a newspaper that is three days old.</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>The menu board, written in chalk:</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>    Café ........ 2,50 €
+    Croissant ... 1,80 €
+    Soupe ....... 4,00 €</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>MARC (O.S.)</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>You can sit. Trains are not coming back for you.</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>Élodie sits, dripping, across from him.</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>ÉLODIE</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>I wasn't asking.</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>MARC</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>Nobody ever asks.
+
+That is the problem.</text>
+    </para>
+    <para note="Should Marc be kinder here? Try a second version.">
+      <style basestyle="Action"/>
+      <text>SHE LAUGHS.
+She did not expect to.</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>MARC</text>
+    </para>
+    <para>
+      <style basestyle="Parenthetical"/>
+      <text>sliding a cup over</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>Coffee. On the house.</text>
+    </para>
+    <para>
+      <style basestyle="Character" dualdialogue="1"/>
+      <text>ÉLODIE</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>I don't drink coffee.</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>MARC</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>You do tonight.</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>The RADIO on the counter crackles to life.</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>RADIO (V.O.)</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text italic="1">♫ La lune a perdu son billet</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text italic="1">♫ Et s'endort au bout du quai</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>McKENZIE (on the phone)</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>Marc? Are you still at the station?</text>
+    </para>
+    <para>
+      <style basestyle="Transition"/>
+      <text>CUT TO:</text>
+    </para>
+    <para number="2A" note="## The night">
+      <style basestyle="Scene Heading"/>
+      <text>I/E MARC'S OLD CAR - MOVING - NIGHT</text>
+    </para>
+    <para note="The car should feel older than both of them.">
+      <style basestyle="Action"/>
+      <text>Marc drives. Élodie watches the lights go by. </text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>ÉLODIE</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>Where are we going?</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>MARC</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>Where the train was going.</text>
+    </para>
+    <para number="">
+      <style basestyle="Scene Heading"/>
+      <text>int. car - later</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>Lowercase scene headings work too, though uppercase is easier to read.</text>
+    </para>
+    <para number="">
+      <style basestyle="Scene Heading"/>
+      <text>FLASHBACK - LYON, 1985</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>A YOUNG MARC waits on the same platform, with the same newspaper.</text>
+    </para>
+    <para>
+      <style basestyle="Action" align="center"/>
+      <text>Twenty years earlier</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>Escaped characters stay as they are: 5 * 3 = 15, and _not underlined_.</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text bold="1" italic="1">Bold and italic</text>
+      <text>, </text>
+      <text bold="1" underline="1">bold and underlined</text>
+      <text>, and </text>
+      <text italic="1" underline="1">italic and underlined</text>
+      <text>.</text>
+    </para>
+    <para>
+      <style basestyle="Transition"/>
+      <text>SMASH CUT TO:</text>
+    </para>
+    <para number="">
+      <style basestyle="Scene Heading"/>
+      <text>EST. LYON SKYLINE - DAWN</text>
+    </para>
+    <para>
+      <style basestyle="Action"/>
+      <text>The city wakes up.</text>
+    </para>
+    <para number="" note="# ACT TWO">
+      <style basestyle="Scene Heading" pagebreakbefore="1"/>
+      <text>INT./EXT. PLATFORM 9 - MORNING</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>ROBOT 7</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>Departure in two minutes.</text>
+    </para>
+    <para>
+      <style basestyle="Character"/>
+      <text>ÉLODIE (OFF)</text>
+    </para>
+    <para>
+      <style basestyle="Dialogue"/>
+      <text>I'll take the next one.</text>
+    </para>
+    <para>
+      <style basestyle="Transition"/>
+      <text>FADE OUT.</text>
+    </para>
+    <para>
+      <style basestyle="Action" align="center"/>
+      <text>THE END</text>
+    </para>
+  </paragraphs>
+  <titlepage>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="center"/>
+      <text bold="1" underline="1">THE LAST TRAIN</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="center"/>
+      <text underline="1">to Lyon</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="center"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="center"/>
+      <text>Written by</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="center"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="center"/>
+      <text>Eric Cardere</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="center"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="center"/>
+      <text>An original story</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text></text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text>November 7, 2026</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text>Eric Cardere</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text"/>
+      <text>contact@example.com</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="right"/>
+      <text>Demonstration file for</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="right"/>
+      <text>Fountain Screenplay Studio. It</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="right"/>
+      <text>uses every part of the</text>
+    </para>
+    <para>
+      <style basestyle="Normal Text" align="right"/>
+      <text>Fountain syntax.</text>
+    </para>
+  </titlepage>
+  <lists>
+    <characters>
+      <character name="ÉLODIE"/>
+      <character name="MARC"/>
+      <character name="RADIO"/>
+      <character name="McKENZIE"/>
+      <character name="ROBOT 7"/>
+    </characters>
+    <locations>
+      <location name="GARE DE LYON"/>
+      <location name="STATION CAFÉ"/>
+      <location name="MARC'S OLD CAR"/>
+      <location name="car"/>
+      <location name="LYON SKYLINE"/>
+      <location name="PLATFORM 9"/>
+    </locations>
+    <scene_intros>
+      <scene_intro name="INT."/>
+      <scene_intro name="EXT."/>
+      <scene_intro name="INT./EXT."/>
+      <scene_intro name="I/E."/>
+      <scene_intro name="EST."/>
+    </scene_intros>
+    <scene_times>
+      <scene_time name="DAY"/>
+      <scene_time name="NIGHT"/>
+      <scene_time name="CONTINUOUS"/>
+      <scene_time name="later"/>
+      <scene_time name="DAWN"/>
+      <scene_time name="MORNING"/>
+    </scene_times>
+    <extensions>
+      <extension name="(V.O.)"/>
+      <extension name="(O.S.)"/>
+      <extension name="(O.C.)"/>
+      <extension name="(CONT'D)"/>
+      <extension name="(on the phone)"/>
+      <extension name="(OFF)"/>
+    </extensions>
+    <transitions>
+      <transition name="CUT TO:"/>
+      <transition name="FADE IN:"/>
+      <transition name="FADE OUT."/>
+      <transition name="DISSOLVE TO:"/>
+      <transition name="SMASH CUT TO:"/>
+    </transitions>
+  </lists>
+</document>

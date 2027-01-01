@@ -1,0 +1,165 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Fountain",
+  "scopeName": "text.fountain",
+  "comment": "Colours only what can be recognised line by line. Scene headings, characters, dialogue, parentheticals, natural transitions and the title page depend on the lines around them: they are coloured by semantic tokens computed from the parser.",
+  "patterns": [
+    { "include": "#boneyard" },
+    { "include": "#note" },
+    { "include": "#page-break" },
+    { "include": "#section" },
+    { "include": "#synopsis" },
+    { "include": "#centered" },
+    { "include": "#forced-transition" },
+    { "include": "#forced-scene-heading" },
+    { "include": "#forced-character" },
+    { "include": "#forced-action" },
+    { "include": "#lyrics" },
+    { "include": "#inline" }
+  ],
+  "repository": {
+    "boneyard": {
+      "name": "comment.block.boneyard.fountain",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.fountain" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.comment.end.fountain" } }
+    },
+    "note": {
+      "name": "comment.block.note.fountain",
+      "begin": "\\[\\[",
+      "end": "\\]\\]",
+      "beginCaptures": { "0": { "name": "punctuation.definition.note.begin.fountain" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.note.end.fountain" } },
+      "patterns": [{ "include": "#boneyard" }]
+    },
+    "page-break": {
+      "name": "keyword.control.page-break.fountain",
+      "match": "^\\s*={3,}\\s*$"
+    },
+    "section": {
+      "name": "markup.heading.section.fountain",
+      "match": "^\\s*(#+)\\s*(.*)$",
+      "captures": {
+        "1": { "name": "punctuation.definition.heading.fountain" },
+        "2": { "name": "entity.name.section.fountain", "patterns": [{ "include": "#boneyard-inline" }, { "include": "#note-inline" }] }
+      }
+    },
+    "synopsis": {
+      "name": "comment.line.synopsis.fountain",
+      "match": "^\\s*(=)(?!=)\\s*(.*)$",
+      "captures": {
+        "1": { "name": "punctuation.definition.synopsis.fountain" },
+        "2": { "patterns": [{ "include": "#boneyard-inline" }, { "include": "#note-inline" }] }
+      }
+    },
+    "centered": {
+      "name": "meta.centered.fountain",
+      "match": "^\\s*(>)(.*)(<)\\s*$",
+      "captures": {
+        "1": { "name": "keyword.operator.centered.fountain" },
+        "2": { "patterns": [{ "include": "#inline" }] },
+        "3": { "name": "keyword.operator.centered.fountain" }
+      }
+    },
+    "forced-transition": {
+      "match": "^\\s*(>)(.*)$",
+      "captures": {
+        "1": { "name": "keyword.operator.forced.fountain" },
+        "2": { "name": "keyword.control.transition.fountain", "patterns": [{ "include": "#inline" }] }
+      }
+    },
+    "forced-scene-heading": {
+      "match": "^\\s*(\\.)(?=[\\p{L}\\p{N}])(.*?)(?:\\s*(#[\\p{L}\\p{N}.\\-]+#))?\\s*$",
+      "captures": {
+        "1": { "name": "keyword.operator.forced.fountain" },
+        "2": { "name": "entity.name.function.scene-heading.fountain", "patterns": [{ "include": "#inline" }] },
+        "3": { "name": "constant.numeric.scene-number.fountain" }
+      }
+    },
+    "forced-character": {
+      "match": "^\\s*(@)(.*)$",
+      "captures": {
+        "1": { "name": "keyword.operator.forced.fountain" },
+        "2": { "name": "entity.name.tag.character.fountain", "patterns": [{ "include": "#inline" }] }
+      }
+    },
+    "forced-action": {
+      "match": "^\\s*(!)(.*)$",
+      "captures": {
+        "1": { "name": "keyword.operator.forced.fountain" },
+        "2": { "patterns": [{ "include": "#inline" }] }
+      }
+    },
+    "lyrics": {
+      "match": "^\\s*(~)(.*)$",
+      "captures": {
+        "1": { "name": "keyword.operator.lyrics.fountain" },
+        "2": { "name": "markup.italic.lyrics.fountain", "patterns": [{ "include": "#inline" }] }
+      }
+    },
+    "inline": {
+      "patterns": [
+        { "include": "#escape" },
+        { "include": "#boneyard-inline" },
+        { "include": "#note-inline" },
+        { "include": "#bold-italic" },
+        { "include": "#bold" },
+        { "include": "#italic" },
+        { "include": "#underline" }
+      ]
+    },
+    "escape": {
+      "name": "constant.character.escape.fountain",
+      "match": "\\\\[!-/:-@\\[-`{-~]"
+    },
+    "boneyard-inline": {
+      "name": "comment.block.boneyard.fountain",
+      "match": "/\\*.*?\\*/"
+    },
+    "note-inline": {
+      "name": "comment.block.note.fountain",
+      "match": "\\[\\[.*?\\]\\]"
+    },
+    "bold-italic": {
+      "name": "markup.bold.fountain markup.italic.fountain",
+      "match": "(?<![\\\\*])(\\*{3})(?=\\S)(.+?)(?:(?<=[^\\s\\\\])(\\*{3})(?!\\*)|(?<=\\s)(\\*{3})(?!\\*)(?=\\s|$|(?![*/_])[\\p{P}\\p{S}])(?![^*]*(?<=[^\\s\\\\])\\*{3}(?!\\*)))",
+      "captures": {
+        "1": { "name": "punctuation.definition.emphasis.fountain" },
+        "2": { "patterns": [{ "include": "#inline" }] },
+        "3": { "name": "punctuation.definition.emphasis.fountain" },
+        "4": { "name": "punctuation.definition.emphasis.fountain" }
+      }
+    },
+    "bold": {
+      "name": "markup.bold.fountain",
+      "match": "(?<![\\\\*])(\\*{2})(?=[^\\s*])(.+?)(?:(?<=[^\\s\\\\*])(\\*{2})(?!\\*)|(?<=\\s)(\\*{2})(?!\\*)(?=\\s|$|(?![*/_])[\\p{P}\\p{S}])(?![^*]*(?<=[^\\s\\\\*])\\*{2}(?!\\*)))",
+      "captures": {
+        "1": { "name": "punctuation.definition.bold.fountain" },
+        "2": { "patterns": [{ "include": "#inline" }] },
+        "3": { "name": "punctuation.definition.bold.fountain" },
+        "4": { "name": "punctuation.definition.bold.fountain" }
+      }
+    },
+    "italic": {
+      "name": "markup.italic.fountain",
+      "match": "(?<![\\\\*/])(\\*)(?=[^\\s*/])(.+?)(?:(?<=[^\\s\\\\*/])(\\*)(?![*/])|(?<=\\s)(\\*)(?![*/])(?=\\s|$|(?![*/_])[\\p{P}\\p{S}])(?![^*]*(?<=[^\\s\\\\*/])\\*(?![*/])))",
+      "captures": {
+        "1": { "name": "punctuation.definition.italic.fountain" },
+        "2": { "patterns": [{ "include": "#inline" }] },
+        "3": { "name": "punctuation.definition.italic.fountain" },
+        "4": { "name": "punctuation.definition.italic.fountain" }
+      }
+    },
+    "underline": {
+      "name": "markup.underline.fountain",
+      "match": "(?<![\\\\\\p{L}\\p{N}])(_)(?=\\S)(.+?)(?:(?<=[^\\s\\\\])(_)(?![\\p{L}\\p{N}])|(?<=\\s)(_)(?=\\s|$|(?![*/_])[\\p{P}\\p{S}])(?![^_]*(?<=[^\\s\\\\])_(?![\\p{L}\\p{N}])))",
+      "captures": {
+        "1": { "name": "punctuation.definition.underline.fountain" },
+        "2": { "patterns": [{ "include": "#inline" }] },
+        "3": { "name": "punctuation.definition.underline.fountain" },
+        "4": { "name": "punctuation.definition.underline.fountain" }
+      }
+    }
+  }
+}

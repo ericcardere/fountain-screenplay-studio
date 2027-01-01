@@ -1,0 +1,10 @@
+{
+  // The core must stay pure: no VS Code API, no Node.js, no DOM.
+  // With an empty "types" list and an ES-only "lib", any such import fails to compile.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": ["./**/*.ts"]
+}

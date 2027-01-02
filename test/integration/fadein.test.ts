@@ -56,7 +56,7 @@ suite('Fade In export and import', () => {
       const doc = await vscode.commands.executeCommand<vscode.TextDocument>(`fountainScreenplayStudio.import.${format}`, target);
       await vscode.workspace.fs.delete(target);
       await vscode.workspace.fs.delete(source);
-      return doc.getText();
+      return doc.getText().replace(/\r/g, ''); // on Windows a new document has the line endings of Windows
     };
     try {
       for (const format of ['fadein', 'fdx'] as const) {
@@ -85,7 +85,7 @@ suite('Fade In export and import', () => {
       const start = 30 + bytes.readUInt16LE(26) + bytes.readUInt16LE(28);
       return inflateRawSync(bytes.subarray(start, start + bytes.readUInt32LE(18))).toString('utf8');
     };
-    const imported = async (): Promise<string> => (await vscode.commands.executeCommand<vscode.TextDocument>('fountainScreenplayStudio.import.fadein', target)).getText();
+    const imported = async (): Promise<string> => (await vscode.commands.executeCommand<vscode.TextDocument>('fountainScreenplayStudio.import.fadein', target)).getText().replace(/\r/g, '');
     try {
       assert.strictEqual(config.get('page.lyricsSymbol'), 'beamedNotes');
       assert.ok((await exported()).includes(`${beamed} La la la`), 'the note is in the Fade In file');

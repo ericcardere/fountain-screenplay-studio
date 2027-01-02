@@ -121,8 +121,9 @@ suite('Fix obvious problems', () => {
     await vscode.extensions.getExtension('ericcardere.fountain-screenplay-studio')?.activate();
     await editor.edit((b) => b.replace(new vscode.Range(0, 0, doc.lineCount, 0), content));
     assert.ok(await doc.save());
-    assert.strictEqual(doc.getText(), content);
-    assert.strictEqual(fs.readFileSync(file, 'utf8'), content);
+    // On Windows VS Code types the line endings of Windows; the file holds what the editor shows.
+    assert.strictEqual(doc.getText().replace(/\r/g, ''), content);
+    assert.strictEqual(fs.readFileSync(file, 'utf8'), doc.getText());
     await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
   });
 });

@@ -23,7 +23,7 @@ suite('Final Draft import', () => {
     // fadein-reference.fountain exists next to it: the new document takes a free name.
     assert.ok(doc.uri.path.endsWith('fadein-reference (imported).fountain'), doc.uri.path);
     assert.strictEqual(doc.languageId, 'fountain');
-    assert.ok(doc.getText().startsWith('Title:\n'));
+    assert.ok(doc.getText().replace(/\r/g, '').startsWith('Title:\n'));
     assert.ok(doc.getText().includes('INT. HOUSE - DAY #1#'));
     assert.ok(doc.isDirty, 'nothing is written until the writer saves');
   });
@@ -50,7 +50,8 @@ suite('Final Draft import', () => {
       await vscode.commands.executeCommand('fountainScreenplayStudio.export.fdx', source, target);
       return new TextDecoder().decode(await vscode.workspace.fs.readFile(target));
     };
-    const imported = async (): Promise<string> => (await vscode.commands.executeCommand<vscode.TextDocument>('fountainScreenplayStudio.import.fdx', target)).getText();
+    // On Windows a new document has the line endings of Windows.
+    const imported = async (): Promise<string> => (await vscode.commands.executeCommand<vscode.TextDocument>('fountainScreenplayStudio.import.fdx', target)).getText().replace(/\r/g, '');
     try {
       assert.strictEqual(config.get('page.lyricsSymbol'), 'beamedNotes');
       assert.ok((await exported()).includes(`${beamed} La la la`), 'the note is in the Final Draft file');

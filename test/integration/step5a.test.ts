@@ -82,6 +82,6 @@ suite('Completion and smart Enter', () => {
     await vscode.window.showTextDocument(editor.document, { viewColumn: editor.viewColumn, preserveFocus: false }); // commands typed or undone go to the focused editor
     await vscode.commands.executeCommand('fountainScreenplayStudio.editor.enter');
     skipWithoutFocus(this, editor.document.getText() === 'Bob walks in.');
-    assert.strictEqual(editor.document.getText(), 'Bob \nwalks in.');
+    assert.strictEqual(editor.document.getText().replace(/\r/g, ''), 'Bob \nwalks in.');
   });
 });

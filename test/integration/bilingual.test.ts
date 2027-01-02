@@ -751,7 +751,7 @@ suite('Bilingual scripts: Final Draft and Fade In imports', () => {
       });
       await vscode.workspace.fs.delete(target);
       assert.ok(back);
-      const text = back.getText();
+      const text = back.getText().replace(/\r/g, ''); // on Windows a new document has the line endings of Windows
       // The note of the speech stays on its line; the translation keeps its two lines.
       assert.ok(text.includes('HANS\nWo ist er?\n[[tr: Where is he?]]\n(beat)\nIch habe dich was gefragt. [[a thought]]\n[[tr: I asked you\na question.]]\n'), text);
       assert.ok(!text.includes('HANS ^'), 'no dual dialogue is left');
@@ -774,7 +774,7 @@ suite('Bilingual scripts: Final Draft and Fade In imports', () => {
       back = await vscode.commands.executeCommand<vscode.TextDocument>('fountainScreenplayStudio.import.fdx', target);
     });
     await vscode.workspace.fs.delete(target);
-    assert.strictEqual(back?.getText(), 'HANS\nEins.\n[[tr: One.]]\n\nThen.\n\nHANS\nEins.\n\nHANS ^\nOne.\nMore.\n');
+    assert.strictEqual(back?.getText().replace(/\r/g, ''), 'HANS\nEins.\n[[tr: One.]]\n\nThen.\n\nHANS\nEins.\n\nHANS ^\nOne.\nMore.\n');
     assert.deepStrictEqual(warnings, ['1 dual dialogue with the same name on both sides could not be read as a speech and its translation: it is left as a dual dialogue.']);
   });
 });

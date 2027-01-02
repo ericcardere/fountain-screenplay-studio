@@ -453,6 +453,10 @@ Start with [architecture.md](docs/architecture.md), then the page of the part yo
   `npx vscode-test --label stable`: the extension in VS Code 1.90 and in the current one.
   Run both before a new version.
 - `npm run package`: check, build and package. Package before pushing a version.
+- `.github/workflows/tests.yml` runs all of it, and the French tests, on Windows and Linux, at each
+  push to the public repository. On Windows a new document has the line endings of Windows: a test
+  that compares the text of one takes out the `\r` first. To see it on a Mac, run the tests with the
+  VS Code setting `"files.eol": "\r\n"`.
 - A change that the user sees gets a line in `CHANGELOG.md`, and its part of the docs is
   updated in the same change. The version is in `package.json` and `package-lock.json`.
 - Tests on generated scripts compare a feature with the same script typed by hand. Follow

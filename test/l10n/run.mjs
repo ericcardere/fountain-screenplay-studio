@@ -24,8 +24,14 @@ if (install.status !== 0) process.exit(install.status ?? 1);
 
 const launchArgs = [`${root}test/fixtures/workspace`, '--locale=fr', '--disable-workspace-trust', ...dirs];
 try {
-  // VS Code applies a newly installed language pack from its next start: start it once first.
-  await runTests({ vscodeExecutablePath: exe, extensionDevelopmentPath: root, extensionTestsPath: `${root}out/l10n/warmup.js`, launchArgs });
+  // VS Code applies a newly installed language pack from its next start: start it once first, until it has it.
+  await runTests({
+    vscodeExecutablePath: exe,
+    extensionDevelopmentPath: root,
+    extensionTestsPath: `${root}out/l10n/warmup.js`,
+    extensionTestsEnv: { LANGUAGE_PACKS: `${userDataDir}/languagepacks.json` },
+    launchArgs,
+  });
   await runTests({
     vscodeExecutablePath: exe,
     extensionDevelopmentPath: root,

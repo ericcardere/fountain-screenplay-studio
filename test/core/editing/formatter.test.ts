@@ -156,11 +156,13 @@ describe('formatter: on whole scripts', () => {
     });
   }
 
-  it('tidies a 120-page script with 1,600 extra blank lines in under five seconds', { retry: 2 }, () => {
+  // The computers GitHub lends are slower, and not always at the same speed: they get three times as long.
+  const seconds = process.env['CI'] ? 15 : 5;
+  it('tidies a 120-page script with 1,600 extra blank lines in under five seconds', { retry: 2, timeout: 60_000 }, () => {
     const src = generateScript().replace(/\n\n/g, '\n\n\n');
     const t0 = performance.now();
     const r = formatScript(src);
-    expect(performance.now() - t0).toBeLessThan(5000);
+    expect(performance.now() - t0).toBeLessThan(seconds * 1000);
     expect(r.applied.length).toBeGreaterThan(0);
   });
 });

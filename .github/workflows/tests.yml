@@ -1,0 +1,70 @@
+# Runs every test on Windows and Linux, on computers lent by GitHub.
+# It starts when a new version arrives on "main", or from the button "Run workflow" of the Actions tab.
+# It only reads the code: it publishes nothing, changes nothing and knows no password.
+name: Tests on Windows and Linux
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    # Only in the public repository, where these computers are free.
+    if: ${{ !github.event.repository.private }}
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.computer }}
+    timeout-minutes: 30
+    strategy:
+      # When one system fails, the other still finishes.
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            computer: windows-latest
+          - name: Linux
+            computer: ubuntu-latest
+            # These computers have no screen: this gives VS Code a pretend one.
+            screen: xvfb-run -a
+
+    steps:
+      # Git for Windows would change the line endings of the scripts the tests compare.
+      - name: Keep the files as they are
+        run: git config --global core.autocrlf false
+
+      - name: Get the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Get Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Get the tools
+        run: npm ci
+
+      - name: Test the core
+        run: npm run check
+
+      # The next ones run even when the one before found a problem, to see everything at once.
+      - name: Build for the tests in VS Code
+        id: build
+        if: ${{ !cancelled() }}
+        run: npm run pretest:integration
+
+      - name: Test in the oldest VS Code supported
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: ${{ matrix.screen }} npx vscode-test --label minimum
+
+      - name: Test in the current VS Code
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: ${{ matrix.screen }} npx vscode-test --label stable
+
+      - name: Test in French
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: ${{ matrix.screen }} npm run test:l10n

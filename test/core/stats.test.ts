@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { countWords, layout, parse, scriptStats } from '../../src/core';
 import { layoutPositions } from '../../src/core/layout/positions';
 import { generateScript } from '../bench/generate';
+import { allowed } from '../bench/allowed';
 
 const SCRIPT = `Title: Stats
 
@@ -143,6 +144,6 @@ describe('script statistics', () => {
     const t0 = performance.now();
     const r = scriptStats(script);
     expect(r.pages).toBeGreaterThan(100);
-    expect(performance.now() - t0).toBeLessThan(400);
+    expect(performance.now() - t0).toBeLessThan(allowed(400));
   });
 });

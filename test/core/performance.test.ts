@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { parse } from '../../src/core';
 import { generateScript } from '../bench/generate';
+import { allowed } from '../bench/allowed';
 
 describe('performance', () => {
   // Retried when other tests or programs slow the machine down; the budget stays the same.
@@ -19,6 +20,6 @@ describe('performance', () => {
       parse(src);
       times.push(performance.now() - t0);
     }
-    expect(Math.min(...times)).toBeLessThan(25);
+    expect(Math.min(...times)).toBeLessThan(allowed(25));
   });
 });

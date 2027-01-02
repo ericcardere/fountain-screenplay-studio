@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { lint, parse, RULES } from '../../../src/core';
 import { generateScript } from '../../bench/generate';
 import { at, diagnostics } from './helpers';
+import { allowed } from '../../bench/allowed';
 
 describe('lint engine', () => {
   it('has unique rule ids, texts for every message in both languages, and a description', () => {
@@ -71,11 +72,11 @@ describe('lint engine', () => {
     // Best run: other tests run in parallel and other programs use the machine, so it goes
     // on until one run has had the processor to itself (it stops at the first one in time).
     let best = Infinity;
-    for (let i = 0; i < 60 && best >= 50; i++) {
+    for (let i = 0; i < 60 && best >= allowed(50); i++) {
       const t0 = performance.now();
       lint(parse(src), src);
       best = Math.min(best, performance.now() - t0);
     }
-    expect(best).toBeLessThan(50);
+    expect(best).toBeLessThan(allowed(50));
   });
 });

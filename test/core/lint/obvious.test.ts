@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fixObvious, lint, parse, RULES, type OffsetEdit } from '../../../src/core';
 import { generateScript } from '../../bench/generate';
+import { allowed } from '../../bench/allowed';
 
 const NNBSP = '\u202f';
 const NBSP = '\u00a0';
@@ -108,6 +109,6 @@ describe('fix obvious problems', () => {
     const ms = performance.now() - t0;
     expect(r.count).toBeGreaterThan(1000);
     expect(obviousLeft(r.text)).toEqual([]);
-    expect(ms).toBeLessThan(1000);
+    expect(ms).toBeLessThan(allowed(1000));
   });
 });

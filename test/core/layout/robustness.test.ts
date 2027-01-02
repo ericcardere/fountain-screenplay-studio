@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { layout, parse } from '../../../src/core';
 import { generateScript } from '../../bench/generate';
+import { allowed } from '../../bench/allowed';
 
 function rng(seed: number): () => number {
   let a = seed >>> 0;
@@ -48,6 +49,6 @@ describe('layout robustness', () => {
       layout(script);
       times.push(performance.now() - t0);
     }
-    expect(Math.min(...times)).toBeLessThan(60); // best run: other tests may run in parallel
+    expect(Math.min(...times)).toBeLessThan(allowed(60)); // best run: other tests may run in parallel
   });
 });

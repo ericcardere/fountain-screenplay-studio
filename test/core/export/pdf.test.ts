@@ -7,6 +7,7 @@ import { TrueTypeFont } from '../../../src/core/export/pdf/truetype';
 import { name, num, textString } from '../../../src/core/export/pdf/writer';
 import { generateScript } from '../../bench/generate';
 import { PdfReader, type ReadPage } from './pdfReader';
+import { allowed } from '../../bench/allowed';
 
 const font = (style: string): Uint8Array => new Uint8Array(readFileSync(`media/fonts/CourierPrime-${style}.ttf`));
 const FONTS = { regular: font('Regular'), bold: font('Bold'), italic: font('Italic'), boldItalic: font('BoldItalic') };
@@ -403,7 +404,7 @@ describe('PDF export', () => {
     const r = toPdf(script, { fonts: FONTS, compress });
     const ms = performance.now() - t0;
     expect(r.pageCount).toBeGreaterThan(100);
-    expect(ms).toBeLessThan(500);
+    expect(ms).toBeLessThan(allowed(500));
   });
 });
 

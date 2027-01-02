@@ -74,7 +74,7 @@ Fill in a form, and watch the page change beside it. The title can have a font o
 
 ## If something goes wrong
 
-This is an early version. It is tested on a Mac; Windows and Linux are next.
+This is an early version. It is tested on Mac, Windows and Linux.
 
 In VS Code, press `F1` and choose **Fountain: Report a Problem…**. It opens a [public form](https://github.com/ericcardere/fountain-screenplay-studio/issues/new?template=problem.yml) in your browser. Write in English or in French, and **do not attach your script**: a few lines, with the words changed, are enough.
 

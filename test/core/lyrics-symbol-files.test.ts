@@ -38,7 +38,7 @@ describe('the note before lyrics: Final Draft and Fade In export', () => {
     expect(paragraphs(script('~La la'), { lyricsSymbol: EIGHTH_NOTE })).toEqual([`Dialogue: /${EIGHTH_NOTE} La la/`]);
     expect(paragraphs(script('~La la', '~Lo lo'), { lyricsSymbol: '' })).toEqual(['Dialogue: /La la⏎Lo lo/']);
     expect(toFdx(parse(script('HANS', '~La la')), { lyricsSymbol: '' })).not.toContain(BEAMED_NOTES);
-    expect(toFdx(parse(script('HANS', '~La la')))).toContain(`<Text Style="Italic">${BEAMED_NOTES} La la</Text>`);
+    expect(toFdx(parse(script('HANS', '~La la')))).toMatch(new RegExp(`<Text Font="Courier New" Style="Italic">${BEAMED_NOTES}</Text>\\s*<Text Style="Italic"> La la</Text>`));
     expect(toFadeIn(parse(script('HANS', '~La la')))).toContain(`<text italic="1">${BEAMED_NOTES} La la</text>`);
   });
 

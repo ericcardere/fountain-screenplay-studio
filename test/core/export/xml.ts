@@ -153,8 +153,16 @@ export function describeContent(root: XmlNode): string[] {
       return;
     }
     const attrs = ['Number', 'Alignment', 'StartsNewPage'].filter((a) => p.attrs[a]).map((a) => `${a}=${p.attrs[a]}`);
-    const texts = children(p, 'Text')
-      .map((t) => (t.attrs['Style'] ? `{${t.attrs['Style']}}${textOf(t)}{/}` : textOf(t)))
+    // Neighbours of one style are shown as one: a musical note is a text of its own, for its font.
+    const runs: { style: string; text: string }[] = [];
+    for (const t of children(p, 'Text')) {
+      const style = t.attrs['Style'] ?? '';
+      const last = runs.at(-1);
+      if (last?.style === style) last.text += textOf(t);
+      else runs.push({ style, text: textOf(t) });
+    }
+    const texts = runs
+      .map((r) => (r.style ? `{${r.style}}${r.text}{/}` : r.text))
       .join('')
       .replace(/\n/g, '⏎');
     const notes = children(p, 'ScriptNote').length;

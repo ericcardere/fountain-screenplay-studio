@@ -13,6 +13,7 @@ import { FORMAT } from '../layout/geometry';
 import { layout } from '../layout';
 import { eighthsOf, formatEighths, layoutPositions } from '../layout/positions';
 import { DEFAULT_LAYOUT_OPTIONS, type LayoutOptions } from '../layout/types';
+import { BEAMED_NOTES, EIGHTH_NOTE } from '../notes';
 import type { PageTexts } from '../pageTexts';
 import { completionLists, DEFAULT_PARAGRAPH_OPTIONS, paragraphsOf, titlePageRows, type Para, type ParagraphOptions, type Run } from './paragraphs';
 import { XmlWriter, type Attributes } from './xml';
@@ -51,11 +52,22 @@ function inches(columns: number): string {
   return (columns / 10).toFixed(2);
 }
 
+/**
+ * Final Draft's Courier has no musical note and prints a blank in its place. Courier New has these
+ * two, as wide as the letters around them: Final Draft writes them in it when they are typed there.
+ */
+const NOTE_FONT = 'Courier New';
+const NOTES = new RegExp(`([${EIGHTH_NOTE}${BEAMED_NOTES}]+)`);
+
 /** Runs, in a font the writer chose when there is one (its style added to that of each run). */
 function writeRuns(w: XmlWriter, r: readonly Run[], font?: FontSpec): void {
   for (const run of r) {
     if (!font) {
-      w.text('Text', run.text, run.style ? [['Style', run.style]] : []);
+      const style: Attributes = run.style ? [['Style', run.style]] : [];
+      run.text.split(NOTES).forEach((part, i) => {
+        // Cut this way, the odd parts are the notes and the even ones what stands around them.
+        if (part || !run.text) w.text('Text', part, i % 2 ? [['Font', NOTE_FONT], ...style] : style);
+      });
       continue;
     }
     const style = [...new Set([...(font.bold ? ['Bold'] : []), ...(font.italic ? ['Italic'] : []), ...run.style.split('+').filter(Boolean)])].join('+');

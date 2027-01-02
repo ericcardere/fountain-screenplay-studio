@@ -201,14 +201,18 @@ Second part after a kept blank line (a line of two spaces above).</Text>
       <Text>Action with an inline boneyard  that should disappear.</Text>
     </Paragraph>
     <Paragraph Type="Dialogue">
-      <Text Style="Italic">♫ These are lyrics,
-♫ on two lines.</Text>
+      <Text Font="Courier New" Style="Italic">♫</Text>
+      <Text Style="Italic"> These are lyrics,
+</Text>
+      <Text Font="Courier New" Style="Italic">♫</Text>
+      <Text Style="Italic"> on two lines.</Text>
     </Paragraph>
     <Paragraph Type="Character">
       <Text>BOB</Text>
     </Paragraph>
     <Paragraph Type="Dialogue">
-      <Text Style="Italic">♫ Lyrics inside dialogue.</Text>
+      <Text Font="Courier New" Style="Italic">♫</Text>
+      <Text Style="Italic"> Lyrics inside dialogue.</Text>
     </Paragraph>
     <Paragraph Type="Action" Alignment="Center">
       <Text>CENTERED TEXT</Text>

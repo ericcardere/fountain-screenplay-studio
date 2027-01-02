@@ -119,6 +119,10 @@ lyrics, the symbol, a space, the words, by the rules of the layout:
 - The note is in italics when the words after it are, inside their run, so that the line is
   one stretch of italics. It is never bold or underlined: when the first word is, the note is
   a run of its own.
+- In the Final Draft file, `♪` and `♫` are a `Text` of their own with `Font="Courier New"`,
+  wherever they stand: Final Draft's own Courier does not have them and prints a blank, and this
+  is what Final Draft writes when one is typed there. A line in a font the writer chose keeps
+  that font. Fade In needs none of this.
 - The translation of lyrics has the note before each of its lines, in every form: beside the
   lyrics (`dual`), under them (`under`, where it is upright, and its note too), in their
   place (`only`). In a speech that is a passage whose lines are all lyrics, as on the page.

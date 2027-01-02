@@ -48,7 +48,8 @@ suite('Final Draft import', () => {
     await vscode.workspace.fs.writeFile(source, new TextEncoder().encode(script));
     const exported = async (): Promise<string> => {
       await vscode.commands.executeCommand('fountainScreenplayStudio.export.fdx', source, target);
-      return new TextDecoder().decode(await vscode.workspace.fs.readFile(target));
+      // The note is a text of its own, in a font that has it: the line as it reads.
+      return new TextDecoder().decode(await vscode.workspace.fs.readFile(target)).replace(/<\/Text>\s*<Text[^>]*>/g, '');
     };
     // On Windows a new document has the line endings of Windows.
     const imported = async (): Promise<string> => (await vscode.commands.executeCommand<vscode.TextDocument>('fountainScreenplayStudio.import.fdx', target)).getText().replace(/\r/g, '');

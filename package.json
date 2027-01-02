@@ -2,7 +2,7 @@
   "name": "fountain-screenplay-studio",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.31.3",
+  "version": "0.32.0",
   "publisher": "EricCardere",
   "author": "Eric Cardere",
   "license": "MIT",
@@ -15,6 +15,7 @@
     "url": "https://github.com/ericcardere/fountain-screenplay-studio/issues"
   },
   "qna": false,
+  "preview": true,
   "icon": "media/icon.png",
   "galleryBanner": {
     "color": "#2a45c2",

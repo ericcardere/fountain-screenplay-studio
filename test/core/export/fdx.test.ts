@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parse, toFdx, type FdxOptions } from '../../../src/core';
+import { fromFdx, parse, toFdx, type FdxOptions } from '../../../src/core';
 import { children, describeContent, parseXml, textOf, vocabulary, type XmlNode } from './xml';
 
 const REFERENCE_FDX = readFileSync('test/fixtures/fdx/fadein-reference.fdx', 'utf8');
@@ -125,6 +125,19 @@ describe('FDX export: mapping', () => {
     // A synopsis right after a section describes the section (spec example): it stays with it.
     const note = children(heading, 'ScriptNote')[0]!;
     expect(children(note, 'Paragraph').map((p) => textOf(children(p, 'Text')[0]!))).toEqual(['# Act One', '= About the act.']);
+  });
+
+  it('writes musical notes in a font that has them, which Final Draft\'s own Courier has not, and they come back', () => {
+    const [eighth, beamed] = [String.fromCharCode(0x266a), String.fromCharCode(0x266b)];
+    const src = `ANNA\n~La la la\nA radio: ${eighth}${beamed} and ${beamed}\n\nRain ${eighth}.\n`;
+    const texts = children(children(exportXml(src), 'Content')[0]!, 'Paragraph').flatMap((x) => children(x, 'Text'));
+    const inNoteFont = texts.filter((t) => t.attrs['Font'] === 'Courier New').map((t) => [textOf(t), t.attrs['Style']]);
+    expect(inNoteFont).toEqual([[beamed, 'Italic'], [eighth + beamed, undefined], [beamed, undefined], [eighth, undefined]]);
+    expect(texts.filter((t) => !t.attrs['Font']).some((t) => /[\u266a\u266b]/.test(textOf(t)))).toBe(false);
+    expect(texts.map(textOf).join('')).toContain(`${beamed} La la la`);
+    const back = fromFdx(toFdx(parse(src))).fountain;
+    expect(toFdx(parse(back))).toBe(toFdx(parse(src)));
+    expect(back).toContain(`A radio: ${eighth}${beamed} and ${beamed}`);
   });
 
   it('honours the options for sections, synopses, notes, boneyard and lyrics', () => {

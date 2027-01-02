@@ -130,10 +130,12 @@ She did not expect to.</Text>
       <Text>RADIO (V.O.)</Text>
     </Paragraph>
     <Paragraph Type="Dialogue">
-      <Text Style="Italic">♫ La lune a perdu son billet</Text>
+      <Text Font="Courier New" Style="Italic">♫</Text>
+      <Text Style="Italic"> La lune a perdu son billet</Text>
     </Paragraph>
     <Paragraph Type="Dialogue">
-      <Text Style="Italic">♫ Et s'endort au bout du quai</Text>
+      <Text Font="Courier New" Style="Italic">♫</Text>
+      <Text Style="Italic"> Et s'endort au bout du quai</Text>
     </Paragraph>
     <Paragraph Type="Character">
       <Text>McKENZIE (on the phone)</Text>
